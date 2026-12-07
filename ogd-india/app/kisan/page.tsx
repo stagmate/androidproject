@@ -74,7 +74,7 @@ export default function Kisan() {
   const ranked = [...markets].filter((m) => m.net !== null).sort((a, b) => b.net! - a.net!);
   const best = ranked[0];
   const nearest = [...markets].filter((m) => m.km !== null).sort((a, b) => a.km! - b.km!)[0];
-  useEffect(() => { if (best && !markets.some((m) => m.market === market)) setMarket(best.market); }, [best?.market, markets.length]); // eslint-disable-line
+  useEffect(() => { const pick = best?.market ?? markets[0]?.market; if (pick && !markets.some((m) => m.market === market)) setMarket(pick); }, [best?.market, markets.length]); // eslint-disable-line
 
   // History: API + locally stored daily snapshots (so the trend builds up even if the history API is unavailable)
   const hist = useJson<any>(market ? `/api/mandi/history?state=${encodeURIComponent(state)}&commodity=${encodeURIComponent(commodity)}&market=${encodeURIComponent(market)}` : null);
