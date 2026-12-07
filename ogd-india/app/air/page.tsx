@@ -323,19 +323,21 @@ function Live({ pal }: any) {
   const live = useJson<any>(`/api/aqi-live${state ? `?state=${encodeURIComponent(state)}` : ""}`);
   const st: any[] = live.data?.ok ? live.data.stations : [];
   const states = [...new Set(st.map((s) => s.state))].sort();
-  const worst = [...st].filter((s) => Number.isFinite(s.p["PM2.5"])).sort((a, b) => b.p["PM2.5"] - a.p["PM2.5"]).slice(0, 15).map((s) => ({ ...s, label: `${s.city}: ${String(s.station).split(",")[0]}`, pm: s.p["PM2.5"] }));
+  const worst = [...st].filter((s) => Number.isFinite(s.p["PM2.5"])).sort((a, b) => b.p["PM2.5"] - a.p["PM2.5"]).slice(0, 15).map((s) => ({ ...s, label: String(s.station).split(",")[0].replace(/ - [A-Z]+$/, "").slice(0, 22), pm: s.p["PM2.5"] }));
   return <>
     <div className="controls"><Select label="State" value={state} onChange={setState} options={[["", "All states"], ...states.map((s) => [s, s] as [string, string])]} /></div>
     {live.data?.sampleKey && <div className="notice">Using the public sample key (10 records per request). Set <code>DATA_GOV_IN_API_KEY</code> on Vercel for all ~500 stations.</div>}
     {live.loading && <Loading what="live CPCB readings" />}
+    {st.length > 0 && worst.length === 0 && <div className="notice">Stations loaded, but none reported a PM2.5 value in this update.</div>}
     {(live.error || live.data?.ok === false) && <ErrorBox error={live.error || live.data.error} hint={live.data?.hint} />}
     {st.length > 0 && <>
-      <div className="card"><h2>Highest PM2.5 right now (station average, µg/m³ sub-index)</h2>
+      <div className="card"><h2>Highest PM2.5 right now</h2>
+        <div className="small muted">Average reading per station as reported in CPCB's real-time feed. Tap a bar for the city and update time.</div>
         <ResponsiveContainer width="100%" height={Math.max(200, worst.length * 26 + 40)}>
           <BarChart data={worst} layout="vertical" margin={{ left: 8, right: 20 }}>
             <CartesianGrid horizontal={false} stroke={pal.grid} />
             <XAxis type="number" {...axis(pal)} />
-            <YAxis type="category" dataKey="label" width={200} {...axis(pal)} />
+            <YAxis type="category" dataKey="label" width={130} interval={0} {...axis(pal)} tick={{ fill: pal["text-secondary"], fontSize: 11 }} />
             <Tooltip cursor={{ fill: pal.grid }} content={<Tip render={(p: any) => { const s = p[0].payload; return <><b>{s.station}</b><br />{s.city}, {s.state}<br />PM2.5 {s.pm} · updated {s.updated}</>; }} />} />
             <Bar dataKey="pm" name="PM2.5" fill={pal["series-8"]} radius={[0, 4, 4, 0]} barSize={16} />
           </BarChart>

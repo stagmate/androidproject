@@ -13,7 +13,9 @@ export async function GET(req: Request) {
       const k = `${r.city}|${r.station}`;
       if (!stations.has(k)) stations.set(k, { state: r.state, city: r.city, station: r.station, updated: r.lastupdate, lat: pickNum(r, "latitude"), lon: pickNum(r, "longitude"), p: {} });
       const id = String(r.pollutantid || "").toUpperCase();
-      stations.get(k).p[id] = pickNum(r, "pollutantavg");
+      // Field names vary between versions of this resource (pollutant_avg vs avg_value).
+      const avgKey = ["pollutantavg", "avgvalue"].find((f) => f in r) ?? Object.keys(r).find((f) => f.includes("avg"));
+      stations.get(k).p[id] = avgKey ? pickNum(r, avgKey) : null;
     }
     return Response.json({ ok: true, sampleKey: apiKey().sample, stations: [...stations.values()] });
   } catch (e) {
