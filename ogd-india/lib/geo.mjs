@@ -19,7 +19,7 @@ const ALIASES = {
   tumakuru: "tumkur", ballari: "bellary", prayagraj: "allahabad", ayodhya: "faizabad",
   ahmednagar: "ahmadnagar", hubballi: "dharwad", mumbaisuburban: "mumbaisuburban",
   puducherry: "pondicherry", kanchipuram: "kancheepuram", thoothukudi: "tuticorin",
-  nuh: "mewat", sbsnagar: "nawanshahr", chhatrapatisambhajinagar: "aurangabad", dharashiv: "osmanabad",
+  nuh: "mewat", bengalurusouth: "ramanagara", vijayanagara: "bellary", sbsnagar: "nawanshahr", chhatrapatisambhajinagar: "aurangabad", dharashiv: "osmanabad",
 };
 
 /** Build a lookup over centroid rows [{state, district, aliases, lat, lon}]. */

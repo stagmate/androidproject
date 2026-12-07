@@ -14,6 +14,7 @@ const STATES = ["Andhra Pradesh", "Assam", "Bihar", "Chandigarh", "Chhattisgarh"
 type Row = { state: string; district: string; market: string; commodity: string; variety: string; date: string; min: number; max: number; modal: number };
 type Centroid = { state: string; district: string; aliases: string[]; lat: number; lon: number };
 
+const COMMON = ["Tomato", "Onion", "Potato", "Wheat", "Paddy(Dhan)(Common)", "Maize", "Cotton", "Soyabean", "Green Chilli", "Banana", "Brinjal", "Cabbage", "Cauliflower"];
 const median = (a: number[]) => { const s = [...a].sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
 
 export default function Kisan() {
@@ -30,11 +31,12 @@ export default function Kisan() {
   useEffect(() => { if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {}); }, []);
 
   const cents = useJson<Centroid[]>("/data/district_centroids.json");
-  const live = useJson<any>(`/api/mandi?state=${encodeURIComponent(state)}`);
+  const [want, setWant] = useState("");
+  const live = useJson<any>(`/api/mandi?state=${encodeURIComponent(state)}${want ? `&commodity=${encodeURIComponent(want)}` : ""}`);
   const find = useMemo(() => (cents.data ? districtIndex(cents.data) : null), [cents.data]);
 
   const rows: Row[] = live.data?.ok ? live.data.rows : [];
-  const commodities = useMemo(() => [...new Set(rows.map((r) => r.commodity))].sort(), [rows]);
+  const commodities = useMemo(() => [...new Set([...rows.map((r) => r.commodity), ...COMMON])].sort(), [rows]);
   const cRows = rows.filter((r) => r.commodity === commodity);
   const varieties = ["All", ...new Set(cRows.map((r) => r.variety))];
   const vRows = variety === "All" ? cRows : cRows.filter((r) => r.variety === variety);
@@ -46,7 +48,8 @@ export default function Kisan() {
     return cents.data.filter((c) => st.includes(c.state)).map((c) => c.district).sort();
   }, [cents.data, state]);
   useEffect(() => { if (homeOptions.length && !homeOptions.includes(home)) setHome(homeOptions[0]); }, [homeOptions]); // eslint-disable-line
-  useEffect(() => { if (commodities.length && !commodities.includes(commodity)) setCommodity(commodities.includes("Onion") ? "Onion" : commodities[0]); }, [commodities]); // eslint-disable-line
+  useEffect(() => { if (live.data?.ok && !rows.some((r) => r.commodity === commodity) && want !== commodity) setWant(commodity); }, [live.data, state]); // eslint-disable-line
+  useEffect(() => setWant(""), [state]);
   useEffect(() => setVariety("All"), [commodity, state]);
 
   const homePt = useMemo(() => {
@@ -127,7 +130,7 @@ export default function Kisan() {
 
       <div className="card controls">
         <Select label="State" value={state} onChange={setState} options={STATES} />
-        <Select label="Crop" value={commodity} onChange={setCommodity} options={commodities.length ? commodities : [commodity]} />
+        <Select label="Crop" value={commodity} onChange={(v) => { setCommodity(v); setWant(rows.some((r) => r.commodity === v) ? want : v); }} options={commodities.length ? commodities : [commodity]} />
         <Select label="Variety" value={variety} onChange={setVariety} options={varieties} />
         <Select label="Your district" value={home} onChange={setHome} options={homeOptions.length ? homeOptions : [home]} />
         <label>&nbsp;<button onClick={locate}>📍 Use my location</button></label>
@@ -138,6 +141,7 @@ export default function Kisan() {
 
       {live.data?.sampleKey && <div className="notice">This deployment is using data.gov.in's <b>public sample key</b>, which returns only 10 records per request, so most mandis are missing.
         Set <code>DATA_GOV_IN_API_KEY</code> in the Vercel project settings (free key from data.gov.in → My Account) to see every mandi.</div>}
+      {live.data?.ok && live.data.source !== "today" && <div className="notice">Today's arrivals for {state} aren't posted yet, so this shows each mandi's <b>most recent reported price (last 7 days)</b> from the Agmarknet history dataset. Check the Date column.</div>}
       {live.loading && <Loading what="today's mandi prices" />}
       {(live.error || live.data?.ok === false) && <ErrorBox error={live.error || live.data.error} hint={live.data?.hint} />}
 
