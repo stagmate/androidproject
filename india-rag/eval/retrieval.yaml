@@ -1,0 +1,86 @@
+# Retrieval gold set: questions phrased the way people ask, with the card(s) that answer them.
+# A hit counts if any gold id is retrieved. Written by hand; not generated from card text.
+- q: How are the SDG scores for states worked out?
+  gold: [method:sdg]
+- q: What does "gap closed" mean for a scheme?
+  gold: [method:gap_closed]
+- q: How is the Diwali pollution spike measured?
+  gold: [method:diwali]
+- q: Why is the air so bad after the monsoon in north India?
+  gold: [method:season]
+- q: Is air pollution concentrated in a few cities?
+  gold: [method:inequality]
+- q: Does dirty air make children sick with respiratory infections?
+  gold: [method:aqi_health]
+- q: How do you find districts that look alike?
+  gold: [method:similar]
+- q: Where does the data come from?
+  gold: [method:sources, method:nfhs]
+- q: What is NFHS and which years does it cover?
+  gold: [method:nfhs]
+- q: What do the AQI categories like Poor and Severe mean?
+  gold: [method:aqi]
+- q: Can I get today's mandi prices?
+  gold: [method:live]
+- q: Definition of child stunting
+  gold: [indicator:children_under_5_years_who_are_stunted]
+- q: How many babies are born in hospitals?
+  gold: [indicator:institutional_births]
+- q: Infant deaths per 1000 live births
+  gold: [indicator:infant_mortality_rate]
+- q: Girls married before 18
+  gold: [indicator:women_age_20_24_years_married_before_age_18_years]
+- q: Families cooking with LPG or other clean fuel
+  gold: [indicator:households_using_clean_fuel_for_cooking]
+- q: Toilets and sanitation coverage
+  gold: [indicator:population_living_in_households_that_use_an_improved_sanitation_facility]
+- q: Women who can read
+  gold: [indicator:women_who_are_literate]
+- q: Average number of children per woman
+  gold: [indicator:total_fertility_rate]
+- q: Women using the internet
+  gold: [indicator:women_who_have_ever_used_the_internet]
+- q: Zero hunger goal
+  gold: [sdg:2]
+- q: SDG on gender equality in India
+  gold: [sdg:5]
+- q: Clean water and sanitation goal scores
+  gold: [sdg:6]
+- q: Did Swachh Bharat improve toilets?
+  gold: [scheme:sbm]
+- q: Impact of Ujjwala gas connections
+  gold: [scheme:ujjwala]
+- q: Jan Dhan bank accounts for women
+  gold: [scheme:jandhan]
+- q: Beti Bachao Beti Padhao and the sex ratio
+  gold: [scheme:bbbp]
+- q: Has Poshan Abhiyaan reduced malnutrition?
+  gold: [scheme:poshan]
+- q: Child malnutrition in Bihar
+  gold: [state:Bihar]
+- q: How is Kerala doing on health?
+  gold: [state:Kerala]
+- q: Tell me about development in Odisha
+  gold: [state:Odisha]
+- q: Uttar Pradesh SDG performance
+  gold: [state:Uttar Pradesh]
+- q: Women's anaemia in Assam
+  gold: [state:Assam]
+- q: Araria district indicators
+  gold: [district:Bihar:Araria]
+- q: How is Nandurbar district doing?
+  gold: [district:Maharashtra:Nandurbar]
+- q: Stunting in Dhubri district
+  gold: [district:Assam:Dhubri]
+- q: Air quality in Delhi
+  gold: [city:Delhi]
+- q: Is Byrnihat really the most polluted city?
+  gold: [city:Byrnihat, "city:Byrnihat (Meghalaya)", "city:Byrnihat (Assam)"]
+- q: Pollution in Lucknow
+  gold: [city:Lucknow]
+- q: How clean is the air in Shillong?
+  gold: [city:Shillong]
+- q: Kolkata smog in winter
+  gold: [city:Kolkata]
+- q: Bengaluru AQI trend
+  gold: [city:Bengaluru]

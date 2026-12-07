@@ -1,0 +1,4 @@
+data/chroma/
+data/cards.jsonl
+.pytest_cache/
+__pycache__/

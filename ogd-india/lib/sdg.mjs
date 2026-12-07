@@ -49,6 +49,27 @@ export const GAPS = {
   17: "Central tax devolution, ODA receipts",
 };
 
+export const AQI_YEAR = 2025;
+export const AQI_MIN_DAYS = 200;
+
+/**
+ * Build {state: {indicatorId: [nfhs5, nfhs4]}} from nfhs_states.json + aqi_cities.json
+ * (AQI indicator = rounded mean of the state's cities with >= AQI_MIN_DAYS reports in AQI_YEAR).
+ */
+export function buildSdgValues(nfhsStates, aqiCities, year = AQI_YEAR) {
+  const values = {};
+  for (const [s, v] of Object.entries(nfhsStates)) values[s] = Object.fromEntries(Object.entries(v).map(([k, a]) => [k, [a[0], a[1]]]));
+  const byState = {};
+  for (const c of Object.values(aqiCities)) {
+    const y = c.years[year];
+    if (c.state && y && y[1] >= AQI_MIN_DAYS) (byState[c.state] ||= []).push(y[0]);
+  }
+  const avg = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+  for (const [s, v] of Object.entries(byState)) if (values[s]) values[s].aqi_mean = [Math.round(avg(v)), null];
+  if (values.India) values.India.aqi_mean = [Math.round(avg(Object.values(byState).flat())), null];
+  return values;
+}
+
 export const CATEGORY = (s) =>
   s >= 100 ? "Achiever" : s >= 65 ? "Front runner" : s >= 50 ? "Performer" : "Aspirant";
 

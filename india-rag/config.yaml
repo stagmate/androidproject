@@ -1,0 +1,28 @@
+# india-rag configuration. Paths are relative to this file.
+paths:
+  data_dir: ../ogd-india/public/data   # the same JSON the dashboards serve: one source of truth
+  chroma_dir: data/chroma              # persistent Chroma DB built by scripts/build_index.py
+
+embedding:
+  model: intfloat/e5-small-v2          # best model in SafeHarbor's embedding benchmark; CPU only
+  batch_size: 64
+
+hnsw:                                   # SafeHarbor's tuned settings
+  space: cosine
+  max_neighbors: 64
+  ef_construction: 400
+  ef_search: 512
+
+retrieval:
+  mode: hybrid        # dense | bm25 | hybrid (chosen by scripts/evaluate.py, see results/)
+  bm25_weight: 1.0    # weighted reciprocal-rank fusion
+  entity_weight: 1.0  # cards of states/cities/districts/schemes named in the question (third RRF list)
+  entity_boost: true
+  rrf_k: 60
+  candidate_pool: 40
+  top_k: 5
+
+live:
+  # Optional live tools (mandi prices, CPCB real-time AQI) call api.data.gov.in.
+  # They are OFF unless DATA_GOV_IN_API_KEY is set in the environment.
+  enabled_if_env: DATA_GOV_IN_API_KEY

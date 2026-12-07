@@ -1,0 +1,825 @@
+{
+ "retrieval_questions": 42,
+ "retrieval": {
+  "dense": {
+   "recall@1": 0.857,
+   "recall@5": 0.881,
+   "mrr": 0.862,
+   "p50_ms": 11.6,
+   "misses": [
+    {
+     "q": "What do the AQI categories like Poor and Severe mean?",
+     "gold": [
+      "method:aqi"
+     ],
+     "got": [
+      "method:aqi_health",
+      "city:Begusarai",
+      "city:Cuttack"
+     ]
+    },
+    {
+     "q": "How many babies are born in hospitals?",
+     "gold": [
+      "indicator:institutional_births"
+     ],
+     "got": [
+      "indicator:births_in_a_private_health_facility_that_were_delivered_by_caesarean_section",
+      "indicator:births_in_a_public_health_facility_that_were_delivered_by_caesarean_section",
+      "indicator:births_attended_by_skilled_health_personnel"
+     ]
+    },
+    {
+     "q": "Child malnutrition in Bihar",
+     "gold": [
+      "state:Bihar"
+     ],
+     "got": [
+      "district:West Bengal:Koch Bihar",
+      "district:Bihar:Saharsa",
+      "sdg:2"
+     ]
+    },
+    {
+     "q": "How is Kerala doing on health?",
+     "gold": [
+      "state:Kerala"
+     ],
+     "got": [
+      "district:Kerala:Thiruvananthapuram",
+      "district:Kerala:Kozhikode",
+      "district:Kerala:Ernakulam"
+     ]
+    },
+    {
+     "q": "Uttar Pradesh SDG performance",
+     "gold": [
+      "state:Uttar Pradesh"
+     ],
+     "got": [
+      "sdg:7",
+      "method:sdg",
+      "sdg:11"
+     ]
+    },
+    {
+     "q": "Women's anaemia in Assam",
+     "gold": [
+      "state:Assam"
+     ],
+     "got": [
+      "district:Assam:Dibrugarh",
+      "district:Assam:Tinsukia",
+      "district:Assam:Goalpara"
+     ]
+    }
+   ]
+  },
+  "bm25": {
+   "recall@1": 0.452,
+   "recall@5": 0.762,
+   "mrr": 0.568,
+   "p50_ms": 1.3,
+   "misses": [
+    {
+     "q": "How is the Diwali pollution spike measured?",
+     "gold": [
+      "method:diwali"
+     ],
+     "got": [
+      "method:season",
+      "method:inequality",
+      "method:aqi"
+     ]
+    },
+    {
+     "q": "Why is the air so bad after the monsoon in north India?",
+     "gold": [
+      "method:season"
+     ],
+     "got": [
+      "method:gap_closed",
+      "method:inequality",
+      "scheme:bbbp"
+     ]
+    },
+    {
+     "q": "Does dirty air make children sick with respiratory infections?",
+     "gold": [
+      "method:aqi_health"
+     ],
+     "got": [
+      "indicator:prevalence_of_symptoms_of_acute_respiratory_infection_in_the_2_weeks_preceding_the_survey",
+      "method:aqi_health",
+      "method:inequality"
+     ]
+    },
+    {
+     "q": "Where does the data come from?",
+     "gold": [
+      "method:sources",
+      "method:nfhs"
+     ],
+     "got": [
+      "method:live",
+      "method:sources",
+      "method:nfhs"
+     ]
+    },
+    {
+     "q": "What is NFHS and which years does it cover?",
+     "gold": [
+      "method:nfhs"
+     ],
+     "got": [
+      "sdg:15",
+      "method:gap_closed",
+      "method:nfhs"
+     ]
+    },
+    {
+     "q": "Definition of child stunting",
+     "gold": [
+      "indicator:children_under_5_years_who_are_stunted"
+     ],
+     "got": [
+      "method:similar",
+      "method:aqi_health",
+      "method:sdg"
+     ]
+    },
+    {
+     "q": "How many babies are born in hospitals?",
+     "gold": [
+      "indicator:institutional_births"
+     ],
+     "got": [
+      "indicator:sex_ratio_at_birth_for_children_born_in_the_last_five_years",
+      "indicator:children_born_at_home_who_were_taken_to_a_health_facility_for_a_check",
+      "district:Gujarat:Sabarkantha"
+     ]
+    },
+    {
+     "q": "Infant deaths per 1000 live births",
+     "gold": [
+      "indicator:infant_mortality_rate"
+     ],
+     "got": [
+      "method:live",
+      "indicator:deaths_in_the_last_3_years_registered_with_the_civil_authority",
+      "sdg:13"
+     ]
+    },
+    {
+     "q": "Families cooking with LPG or other clean fuel",
+     "gold": [
+      "indicator:households_using_clean_fuel_for_cooking"
+     ],
+     "got": [
+      "indicator:children_who_received_postnatal_care_from_a_doctor_nurse_lhv_anm_midwife_other_health",
+      "indicator:mothers_who_received_postnatal_care_from_a_doctor_nurse_lhv_anm_midwife_other_health",
+      "scheme:ujjwala"
+     ]
+    },
+    {
+     "q": "Toilets and sanitation coverage",
+     "gold": [
+      "indicator:population_living_in_households_that_use_an_improved_sanitation_facility"
+     ],
+     "got": [
+      "method:sdg",
+      "sdg:6",
+      "indicator:population_living_in_households_that_use_an_improved_sanitation_facility"
+     ]
+    },
+    {
+     "q": "Women who can read",
+     "gold": [
+      "indicator:women_who_are_literate"
+     ],
+     "got": [
+      "sdg:5",
+      "district:Gujarat:Sabarkantha",
+      "district:Maharashtra:Palghar"
+     ]
+    },
+    {
+     "q": "Average number of children per woman",
+     "gold": [
+      "indicator:total_fertility_rate"
+     ],
+     "got": [
+      "method:aqi",
+      "method:inequality",
+      "indicator:total_fertility_rate"
+     ]
+    },
+    {
+     "q": "Clean water and sanitation goal scores",
+     "gold": [
+      "sdg:6"
+     ],
+     "got": [
+      "method:sdg",
+      "sdg:14",
+      "sdg:6"
+     ]
+    },
+    {
+     "q": "Has Poshan Abhiyaan reduced malnutrition?",
+     "gold": [
+      "scheme:poshan"
+     ],
+     "got": [
+      "sdg:10",
+      "scheme:poshan",
+      "state:Telangana"
+     ]
+    },
+    {
+     "q": "Child malnutrition in Bihar",
+     "gold": [
+      "state:Bihar"
+     ],
+     "got": [
+      "district:Bihar:Nalanda",
+      "district:Bihar:Samastipur",
+      "district:Bihar:Saran"
+     ]
+    },
+    {
+     "q": "How is Kerala doing on health?",
+     "gold": [
+      "state:Kerala"
+     ],
+     "got": [
+      "indicator:children_with_diarrhoea_in_the_2_weeks_preceding_the_survey_taken_to_a_health",
+      "indicator:births_attended_by_skilled_health_personnel",
+      "indicator:children_with_fever_or_symptoms_of_ari_in_the_2_weeks_preceding_the_survey"
+     ]
+    },
+    {
+     "q": "Tell me about development in Odisha",
+     "gold": [
+      "state:Odisha"
+     ],
+     "got": [
+      "indicator:health_worker_ever_talked_to_female_non_users_about_family_planning",
+      "indicator:current_users_ever_told_about_side_effects_of_current_method",
+      "method:aqi"
+     ]
+    },
+    {
+     "q": "Uttar Pradesh SDG performance",
+     "gold": [
+      "state:Uttar Pradesh"
+     ],
+     "got": [
+      "sdg:7",
+      "sdg:3",
+      "city:Anpara"
+     ]
+    },
+    {
+     "q": "Women's anaemia in Assam",
+     "gold": [
+      "state:Assam"
+     ],
+     "got": [
+      "method:similar",
+      "method:aqi_health",
+      "method:sdg"
+     ]
+    },
+    {
+     "q": "Araria district indicators",
+     "gold": [
+      "district:Bihar:Araria"
+     ],
+     "got": [
+      "method:aqi_health",
+      "sdg:16",
+      "method:similar"
+     ]
+    },
+    {
+     "q": "How is Nandurbar district doing?",
+     "gold": [
+      "district:Maharashtra:Nandurbar"
+     ],
+     "got": [
+      "district:Telangana:Komaram Bheem Asifabad",
+      "district:Maharashtra:Nandurbar",
+      "district:Sikkim:West District"
+     ]
+    },
+    {
+     "q": "Stunting in Dhubri district",
+     "gold": [
+      "district:Assam:Dhubri"
+     ],
+     "got": [
+      "method:similar",
+      "method:aqi_health",
+      "district:Assam:Dhubri"
+     ]
+    },
+    {
+     "q": "Kolkata smog in winter",
+     "gold": [
+      "city:Kolkata"
+     ],
+     "got": [
+      "method:season",
+      "city:Kolkata",
+      "district:Andaman and Nicobar Islands:North & Middle Andaman"
+     ]
+    }
+   ]
+  },
+  "hybrid": {
+   "recall@1": 0.81,
+   "recall@5": 0.857,
+   "mrr": 0.826,
+   "p50_ms": 10.3,
+   "misses": [
+    {
+     "q": "What do the AQI categories like Poor and Severe mean?",
+     "gold": [
+      "method:aqi"
+     ],
+     "got": [
+      "city:Begusarai",
+      "city:Buxar",
+      "city:Siwan"
+     ]
+    },
+    {
+     "q": "How many babies are born in hospitals?",
+     "gold": [
+      "indicator:institutional_births"
+     ],
+     "got": [
+      "indicator:children_born_at_home_who_were_taken_to_a_health_facility_for_a_check",
+      "indicator:births_in_a_private_health_facility_that_were_delivered_by_caesarean_section",
+      "indicator:sex_ratio_at_birth_for_children_born_in_the_last_five_years"
+     ]
+    },
+    {
+     "q": "Child malnutrition in Bihar",
+     "gold": [
+      "state:Bihar"
+     ],
+     "got": [
+      "district:Bihar:Jamui",
+      "district:Bihar:Nalanda",
+      "district:Bihar:Muzaffarpur"
+     ]
+    },
+    {
+     "q": "How is Kerala doing on health?",
+     "gold": [
+      "state:Kerala"
+     ],
+     "got": [
+      "district:Kerala:Thiruvananthapuram",
+      "district:Kerala:Kollam",
+      "district:Kerala:Kozhikode"
+     ]
+    },
+    {
+     "q": "Tell me about development in Odisha",
+     "gold": [
+      "state:Odisha"
+     ],
+     "got": [
+      "city:Balasore",
+      "indicator:health_worker_ever_talked_to_female_non_users_about_family_planning",
+      "city:Bhubaneswar"
+     ]
+    },
+    {
+     "q": "Uttar Pradesh SDG performance",
+     "gold": [
+      "state:Uttar Pradesh"
+     ],
+     "got": [
+      "sdg:7",
+      "sdg:3",
+      "sdg:1"
+     ]
+    },
+    {
+     "q": "Women's anaemia in Assam",
+     "gold": [
+      "state:Assam"
+     ],
+     "got": [
+      "district:Assam:Kamrup Metropolitan",
+      "district:Assam:Nagaon",
+      "district:Assam:Dibrugarh"
+     ]
+    },
+    {
+     "q": "Araria district indicators",
+     "gold": [
+      "district:Bihar:Araria"
+     ],
+     "got": [
+      "city:Araria",
+      "district:Bihar:Araria",
+      "district:Bihar:Purnia"
+     ]
+    }
+   ]
+  },
+  "hybrid+entity": {
+   "recall@1": 0.857,
+   "recall@5": 0.952,
+   "mrr": 0.899,
+   "p50_ms": 10.6,
+   "misses": [
+    {
+     "q": "What do the AQI categories like Poor and Severe mean?",
+     "gold": [
+      "method:aqi"
+     ],
+     "got": [
+      "city:Begusarai",
+      "city:Buxar",
+      "city:Siwan"
+     ]
+    },
+    {
+     "q": "Can I get today's mandi prices?",
+     "gold": [
+      "method:live"
+     ],
+     "got": [
+      "district:Himachal Pradesh:Mandi",
+      "method:live",
+      "city:Mandi Gobindgarh"
+     ]
+    },
+    {
+     "q": "How many babies are born in hospitals?",
+     "gold": [
+      "indicator:institutional_births"
+     ],
+     "got": [
+      "indicator:children_born_at_home_who_were_taken_to_a_health_facility_for_a_check",
+      "indicator:births_in_a_private_health_facility_that_were_delivered_by_caesarean_section",
+      "indicator:sex_ratio_at_birth_for_children_born_in_the_last_five_years"
+     ]
+    },
+    {
+     "q": "Toilets and sanitation coverage",
+     "gold": [
+      "indicator:population_living_in_households_that_use_an_improved_sanitation_facility"
+     ],
+     "got": [
+      "scheme:sbm",
+      "indicator:population_living_in_households_that_use_an_improved_sanitation_facility",
+      "sdg:6"
+     ]
+    },
+    {
+     "q": "Child malnutrition in Bihar",
+     "gold": [
+      "state:Bihar"
+     ],
+     "got": [
+      "district:Bihar:Jamui",
+      "district:Bihar:Nalanda",
+      "district:Bihar:Muzaffarpur"
+     ]
+    },
+    {
+     "q": "Araria district indicators",
+     "gold": [
+      "district:Bihar:Araria"
+     ],
+     "got": [
+      "city:Araria",
+      "district:Bihar:Araria",
+      "district:Bihar:Purnia"
+     ]
+    }
+   ]
+  }
+ },
+ "agent": {
+  "n": 20,
+  "tool_accuracy": 1.0,
+  "answer_accuracy": 1.0,
+  "tool_errors": 0,
+  "rows": [
+   {
+    "q": "How has stunting changed in Bihar?",
+    "expected_tool": "get_indicator",
+    "called": [
+     "get_indicator"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "42.9",
+     "48.3"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 2.2,
+    "answer_head": "**Bihar**\n- **Children under 5 years who are stunted (height-for-age) (%)**: 42.9 in NFHS-5 (2019-21), -5.4 since NFHS-4 (2015-16, 48.3); India average 35.5; rank 35 of 36 states/UTs (lower is better). Urban 36.8, rural 43.9.\n\nInsight: Bihar improved on children under 5 years who are stunted between"
+   },
+   {
+    "q": "What is the infant mortality rate in Kerala?",
+    "expected_tool": "get_indicator",
+    "called": [
+     "get_indicator"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "4.4"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 0.4,
+    "answer_head": "**Kerala**\n- **Infant mortality rate (IMR)**: 4.4 in NFHS-5 (2019-21), -1.2 since NFHS-4 (2015-16, 5.6); India average 35.2; rank 3 of 35 states/UTs (lower is better). Urban 3.5, rural 5.2.\n\nInsight: Kerala improved on infant mortality rate between the two surveys.\n\nSource: NFHS-5 (2019-21) state fa"
+   },
+   {
+    "q": "Which states have the highest anaemia among women?",
+    "expected_tool": "rank_places",
+    "called": [
+     "rank_places"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "Ladakh"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 0.4,
+    "answer_head": "**Highest states/UTs: All women age 15-49 years who are anaemic (%)** (lower is better; NFHS-5, 2019-21)\n1. Ladakh: 92.8 (NFHS-4 78.4)\n2. West Bengal: 71.4 (NFHS-4 62.5)\n3. Tripura: 67.2 (NFHS-4 54.5)\n4. Assam: 65.9 (NFHS-4 46)\n5. Jammu and Kashmir: 65.9 (NFHS-4 48.9)\n6. Jharkhand: 65.3 (NFHS-4 65.2"
+   },
+   {
+    "q": "Which districts in Bihar have the worst stunting?",
+    "expected_tool": "rank_places",
+    "called": [
+     "rank_places"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "Sitamarhi"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 0.3,
+    "answer_head": "**Worst districts in Bihar: Children under 5 years who are stunted (height-for-age) (%)** (lower is better; NFHS-5, 2019-21)\n1. Sitamarhi: 54.2 (NFHS-4 57.3)\n2. Sheikhpura: 53.6 (NFHS-4 46.4)\n3. Araria: 49.9 (NFHS-4 48.4)\n4. Nawada: 49.4 (NFHS-4 48.4)\n5. Purba Champaran: 49.1 (NFHS-4 47.2)\n6. Sahars"
+   },
+   {
+    "q": "Which states improved most on institutional births?",
+    "expected_tool": "biggest_changes",
+    "called": [
+     "biggest_changes"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "Arunachal Pradesh"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 0.3,
+    "answer_head": "**Change in Institutional births (%), NFHS-4 (2015-16) → NFHS-5 (2019-21)**\nMost improved:\n- Arunachal Pradesh: 52.2 → 79.2 (+27)\n- West Bengal: 75.2 → 91.7 (+16.5)\n- Uttar Pradesh: 67.8 → 83.4 (+15.6)\n- Chhattisgarh: 70.2 → 85.7 (+15.5)\n- Uttarakhand: 68.6 → 83.2 (+14.6)\nLeast improved or worsened:"
+   },
+   {
+    "q": "Compare Kerala and Uttar Pradesh on stunting",
+    "expected_tool": "compare_places",
+    "called": [
+     "compare_places"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "23.4",
+     "39.7"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 0.3,
+    "answer_head": "**Comparison** (NFHS-5 2019-21; change since NFHS-4 in brackets)\n- Children under 5 years who are stunted (height-for-age) (%): Kerala 23.4 (+3.7); Uttar Pradesh 39.7 (-6.6)\n\nSource: NFHS-5 (2019-21) state factsheet, MoHFW/IIPS; NFHS-5 (2019-21) district factsheet, MoHFW/IIPS."
+   },
+   {
+    "q": "Is there a correlation between women's literacy and child stunting?",
+    "expected_tool": "correlate_indicators",
+    "called": [
+     "correlate_indicators"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "-0.49"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 0.3,
+    "answer_head": "**Women who are literate (%)** vs **Children under 5 years who are stunted (height-for-age) (%)** across 36 states/UTs: Pearson r = -0.49 (moderate negative association); slope -0.30.\n\nCorrelation across places is not causation; income, region and survey error confound it.\n\nSource: NFHS-5 (2019-21) "
+   },
+   {
+    "q": "Did Ujjwala work?",
+    "expected_tool": "scheme_effect",
+    "called": [
+     "scheme_effect"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "26%"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 0.3,
+    "answer_head": "**PM Ujjwala Yojana (LPG connections)** (launched 2016): Households using clean cooking fuel (%)\nIndia: 43.8 (NFHS-4, 2015-16) → 58.6 (NFHS-5, 2019-21), closing 26% of the gap to 100.\n36 of 36 states/UTs improved; median gap closed 30%.\nMost gap closed: Goa (84.1 → 96.5, 78% of gap closed); Telangan"
+   },
+   {
+    "q": "Most polluted cities in 2024",
+    "expected_tool": "air_quality_ranking",
+    "called": [
+     "air_quality_ranking"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "Byrnihat"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 0.9,
+    "answer_head": "**Most polluted cities 2024** (annual mean AQI; cities with 200+ reported days: 260)\n1. Byrnihat (Meghalaya): mean AQI 219, 61% days Poor or worse\n2. Sri Ganganagar (Rajasthan): mean AQI 215, 57% days Poor or worse\n3. Delhi (Delhi): mean AQI 209, 43% days Poor or worse\n4. Greater Noida (Uttar Prades"
+   },
+   {
+    "q": "Which cities have the cleanest air?",
+    "expected_tool": "air_quality_ranking",
+    "called": [
+     "air_quality_ranking"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "Tirunelveli"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 0.7,
+    "answer_head": "**Least polluted cities 2025** (annual mean AQI; cities with 200+ reported days: 243)\n1. Tirunelveli (Tamil Nadu): mean AQI 34, 0% days Poor or worse\n2. Madikeri (Karnataka): mean AQI 37, 0% days Poor or worse\n3. Palkalaiperur (Tamil Nadu): mean AQI 38, 0% days Poor or worse\n4. Shillong (Meghalaya):"
+   },
+   {
+    "q": "How bad is the air in Delhi?",
+    "expected_tool": "city_air_quality",
+    "called": [
+     "city_air_quality"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "201"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 2.9,
+    "answer_head": "**Delhi (Delhi) air quality**\n- 2023: mean AQI 204 (Poor), 44% of days Poor or worse (365 days reported)\n- 2024: mean AQI 209 (Poor), 43% of days Poor or worse (366 days reported)\n- 2025: mean AQI 200 (Poor), 45% of days Poor or worse (364 days reported)\n- 2026 (to 2026-10-25): mean AQI 167 (Moderat"
+   },
+   {
+    "q": "What is Bihar's SDG score?",
+    "expected_tool": "sdg_scores",
+    "called": [
+     "sdg_scores",
+     "search_development_knowledge"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "Bihar"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 14.7,
+    "answer_head": "**Bihar: SDG composite 26.6 (Aspirant, rank 36 of 36)**\n- SDG 1 No poverty: 13.2 (Aspirant), NFHS-4 10.9\n- SDG 2 Zero hunger: 12.6 (Aspirant), NFHS-4 14.5\n- SDG 3 Good health: 21.6 (Aspirant), NFHS-4 9.4\n- SDG 4 Quality education: 3.7 (Aspirant)\n- SDG 5 Gender equality: 28.5 (Aspirant), NFHS-4 21.8\n"
+   },
+   {
+    "q": "Which states rank top on SDG 3?",
+    "expected_tool": "sdg_ranking",
+    "called": [
+     "sdg_ranking"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "SDG goal 3"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 2.8,
+    "answer_head": "**SDG goal 3 ranking**\n1. Tamil Nadu: 91.6 (Front runner)\n2. Lakshadweep: 90.3 (Front runner)\n3. Goa: 89.5 (Front runner)\n4. Puducherry: 88 (Front runner)\n5. Jammu and Kashmir: 85.8 (Front runner)\n6. Andaman and Nicobar Islands: 84.7 (Front runner)\n7. Ladakh: 84.6 (Front runner)\n8. Kerala: 84 (Front"
+   },
+   {
+    "q": "How are SDG scores calculated?",
+    "expected_tool": "search_development_knowledge",
+    "called": [
+     "search_development_knowledge"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "[method:sdg]"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 11.6,
+    "answer_head": "From the local knowledge base:\n- **How the SDG scores are calculated** [method:sdg]: The SDG tracker maps 22 state-level indicators (21 from NFHS-5 plus mean city AQI) to 9 of the 17 Sustainable Development Goals: SDG 1, 2, 3, 4, 5, 6, 7, 11 and 16. Following the NITI Aayog SDG India Index method, e"
+   },
+   {
+    "q": "Which districts are most like Araria?",
+    "expected_tool": "similar_districts",
+    "called": [
+     "similar_districts"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "Araria"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 2.0,
+    "answer_head": "**Districts most like Araria (Bihar)** on women and child indicators (wellbeing z -1.58; positive = better than the average district):\n- Katihar (Bihar): wellbeing z -1.34, distance 0.90\n- Purnia (Bihar): wellbeing z -1.27, distance 0.97\n- Purba Champaran (Bihar): wellbeing z -1.43, distance 1.08\n- "
+   },
+   {
+    "q": "How much does Diwali raise pollution in Delhi?",
+    "expected_tool": "diwali_effect",
+    "called": [
+     "diwali_effect"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "Delhi"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 0.3,
+    "answer_head": "**Diwali effect in Delhi**: AQI on Diwali to +2 days is +55.5% vs the week before last, averaged over 11 years.\nPer year: 2015: +5.4%, 2016: +61.4%, 2017: +57.5%, 2018: +1.9%, 2019: +44.1%, 2020: -1.1%, 2021: +158.8%, 2022: +116.2%, 2023: -15%, 2024: +7.5%, 2025: +173.5%.\n\nMean AQI on Diwali to +2 d"
+   },
+   {
+    "q": "Is air pollution unequal across cities?",
+    "expected_tool": "air_inequality",
+    "called": [
+     "air_inequality"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "Gini"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 0.8,
+    "answer_head": "**Air pollution inequality, 2025** (243 cities)\n- Gini of Poor-or-worse days across cities: 0.66\n- The 10% most affected cities account for 45% of all Poor-or-worse city-days\n- Indo-Gangetic plain mean AQI 114 vs 88 in the rest of India\n\nPoor+ day = city AQI > 200. Gini 0 = spread evenly, 1 = all in"
+   },
+   {
+    "q": "Is bad air linked to child respiratory infections?",
+    "expected_tool": "air_vs_health",
+    "called": [
+     "air_vs_health"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "Pearson r"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 0.6,
+    "answer_head": "**State mean AQI 2019-21 (monitored cities) vs Prevalence of symptoms of acute respiratory infection (ARI) in the 2 weeks preceding the survey (%)** across 24 states: Pearson r = 0.30 (weak positive association); +50 AQI ≈ +0.5 points.\n\nCity monitors do not represent rural exposure; poverty and cook"
+   },
+   {
+    "q": "Which Bihar districts gained most from Swachh Bharat?",
+    "expected_tool": "scheme_effect",
+    "called": [
+     "scheme_effect"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "Bihar"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 0.4,
+    "answer_head": "**Swachh Bharat Mission – Gramin** (launched 2014): Population using improved sanitation (%)\nIndia: 48.5 (NFHS-4, 2015-16) → 70.2 (NFHS-5, 2019-21), closing 42% of the gap to 100.\n38 of 38 districts in Bihar improved; median gap closed 30%.\nMost gap closed: Rohtas (27.2 → 69, 57% of gap closed); Kha"
+   },
+   {
+    "q": "Tell me about Odisha",
+    "expected_tool": "search_development_knowledge",
+    "called": [
+     "search_development_knowledge",
+     "sdg_scores"
+    ],
+    "tool_ok": true,
+    "expect": [
+     "[state:Odisha]"
+    ],
+    "value_ok": true,
+    "tool_errors": 0,
+    "ms": 13.3,
+    "answer_head": "**Odisha: development profile** [state:Odisha]\nNFHS-5 (2019-21): Children under 5 years who are stunted (height-for-age) (%): 31 (NFHS-4: 34.1, change -3.1); Children age 6-59 months who are anaemic (<11.0 g/dl) (%): 64.2 (NFHS-4: 44.6, change +19.6); All women age 15-49 years who are anaemic (%): 6"
+   }
+  ]
+ },
+ "embedding": "intfloat/e5-small-v2",
+ "cards": 880
+}

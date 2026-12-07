@@ -4,13 +4,14 @@ import { Bar, BarChart, CartesianGrid, Line, LineChart, ResponsiveContainer, Sca
 import { useJson, usePalette, fmt } from "@/components/hooks";
 import { DataTable, ErrorBox, Legend, Loading, Select, Stat, Tabs, Tip, aqiStatus } from "@/components/ui";
 import { gini, lorenz, mean, pearson, linfit } from "@/lib/stats.mjs";
+import { IGP_STATES, AQI_MIN_DAYS_YEAR } from "@/lib/regions.mjs";
 
 type City = { state: string | null; years: Record<string, [number, number, number, number, number]>; months?: Record<string, (number | null)[]> };
 type AqiData = { lastDate: string; diwali: Record<string, string>; cities: Record<string, City> };
 
-const IGP = new Set(["Punjab", "Haryana", "Delhi", "Chandigarh", "Uttar Pradesh", "Bihar"]);
+const IGP = new Set(IGP_STATES);
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const MIN_DAYS = 200;
+const MIN_DAYS = AQI_MIN_DAYS_YEAR;
 
 export default function Air() {
   const pal = usePalette();

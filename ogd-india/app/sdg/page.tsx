@@ -3,10 +3,9 @@ import { useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useJson, usePalette, fmt } from "@/components/hooks";
 import { DataTable, ErrorBox, Legend, Loading, Select, Stat, Tip } from "@/components/ui";
-import { GOALS, GAPS, INDICATORS, CATEGORY, scoreStates } from "@/lib/sdg.mjs";
+import { GOALS, GAPS, INDICATORS, CATEGORY, scoreStates, buildSdgValues, AQI_YEAR } from "@/lib/sdg.mjs";
 import { mean } from "@/lib/stats.mjs";
 
-const AQI_YEAR = 2025;
 
 function seqColor(pal: any, s: number | null) {
   if (s === null || s === undefined) return "transparent";
@@ -22,15 +21,7 @@ export default function SDG() {
 
   const scored = useMemo(() => {
     if (!nf.data || !aq.data) return null;
-    const values: Record<string, Record<string, (number | null)[]>> = {};
-    for (const [s, v] of Object.entries<any>(nf.data.states)) values[s] = Object.fromEntries(Object.entries<any>(v).map(([k, a]) => [k, [a[0], a[1]]]));
-    const byState: Record<string, number[]> = {};
-    for (const c of Object.values<any>(aq.data.cities)) {
-      const y = c.years[AQI_YEAR];
-      if (c.state && y && y[1] >= 200) (byState[c.state] ||= []).push(y[0]);
-    }
-    for (const [s, v] of Object.entries(byState)) if (values[s]) values[s].aqi_mean = [Math.round(mean(v)), null];
-    values.India.aqi_mean = [Math.round(mean(Object.values(byState).flat())), null];
+    const values = buildSdgValues(nf.data.states, aq.data.cities, AQI_YEAR);
     return scoreStates(values);
   }, [nf.data, aq.data]);
 
