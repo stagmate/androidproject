@@ -1,0 +1,474 @@
+{
+ "qwen2.5:3b": {
+  "n": 20,
+  "value_accuracy": 0.85,
+  "answers_with_unverified": 1,
+  "p50_s": 34.1,
+  "rows": [
+   {
+    "q": "How has stunting changed in Bihar?",
+    "expect": [
+     "42.9",
+     "48.3"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 30.8,
+    "answer": "**Bihar**\n- **Children under 5 years who are stunted (height-for-age) (%)**: 42.9 in NFHS-5 (2019-21), -5.4 since NFHS-4 (2015-16, 48.3); India average 35.5; rank 35 of 36 states/UTs (lower is better). Urban 36.8, rural 43.9.\n\nInsight: Bihar improved on children under 5 years who are stunted between the two surveys.\n\nSource: NFHS-5 (2019-21) state factsheet, MoHFW/IIPS; NFHS-4 (2015-16), as printed in the NFHS-5 factsheets.\n\n**Changes in Bihar:**\n- **NFHS-4 (2015-16)**: 48.3%\n- **NFHS-5 (2019-21)**: 42.9%\n- **Change**: -5.4% (worse)"
+   },
+   {
+    "q": "What is the infant mortality rate in Kerala?",
+    "expect": [
+     "4.4"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 22.2,
+    "answer": "**Kerala**\n- **Infant mortality rate (IMR)**: 4.4 in NFHS-5 (2019-21)\n\nInsight: Kerala's infant mortality rate improved between the two surveys.\n\nSource: NFHS-5 (2019-21) state factsheet, MoHFW/IIPS; NFHS-4 (2015-16), as printed in the NFHS-5 factsheets."
+   },
+   {
+    "q": "Which states have the highest anaemia among women?",
+    "expect": [
+     "Ladakh"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 65.2,
+    "answer": "**Highest states/UTs: All women age 15-49 years who are anaemic (%)** (lower is better; NFHS-5, 2019-21)\n1. Ladakh: 92.8 (NFHS-4 78.4)\n2. West Bengal: 71.4 (NFHS-4 62.5)\n3. Tripura: 67.2 (NFHS-4 54.5)\n4. Assam: 65.9 (NFHS-4 46)\n5. Jammu and Kashmir: 65.9 (NFHS-4 48.9)\n6. Jharkhand: 65.3 (NFHS-4 65.2)\n7. Gujarat: 65.0 (NFHS-4 54.9)\n8. Odisha: 64.3 (NFHS-4 51)\n9. Bihar: 63.5 (NFHS-4 60.3)\n10. Dadra and Nagar Haveli and Daman and Diu: 62.5 (NFHS-4 72.9)\n\nIndia: 57. 36 states/UTs have data.\n\nSource: NFHS-5 (2019-21) state factsheet, MoHFW/IIPS.\n\nInsight: These states/UTs have significantly higher anaemia rates among women, with Ladakh having the highest rate at 92.8% in the NFHS-4, indicating a substantial improvement since then."
+   },
+   {
+    "q": "Which districts in Bihar have the worst stunting?",
+    "expect": [
+     "Sitamarhi"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 49.7,
+    "answer": "**Worst districts in Bihar: Children under 5 years who are stunted (height-for-age) (%)** (lower is better; NFHS-5, 2019-21)\n1. Sitamarhi: 54.2 (NFHS-4 57.3)\n2. Sheikhpura: 53.6 (NFHS-4 46.4)\n3. Araria: 49.9 (NFHS-4 48.4)\n4. Nawada: 49.4 (NFHS-4 48.4)\n5. Purba Champaran: 49.1 (NFHS-4 47.2)\n6. Saharsa: 47.8 (NFHS-4 43.9)\n7. Gaya: 47.4 (NFHS-4 52.9)\n8. Banka: 46.7 (NFHS-4 49.6)\n9. Madhepura: 46.3 (NFHS-4 51.8)\n10. Arwal: 45.6 (NFHS-4 50.2)\n\nIndia: 35.5. 38 districts have data. District data covers the 21 NFHS-5 phase-1 states/UTs only.\n\nSource: NFHS-5 (2019-21) district factsheet, MoHFW/IIPS.\n\nInsight: These districts have significantly higher rates of stunted children under 5 years compared to the national average of 35.5%, indicating a severe public health issue in these areas."
+   },
+   {
+    "q": "Which states improved most on institutional births?",
+    "expect": [
+     "Arunachal Pradesh"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 34.0,
+    "answer": "**Most improved states on institutional births (%):**\n- Arunachal Pradesh: 52.2 → 79.2 (+27.0), better\n- West Bengal: 75.2 → 91.7 (+16.5), better\n- Uttar Pradesh: 67.8 → 83.4 (+15.6), better\n- Chhattisgarh: 70.2 → 85.7 (+15.5), better\n- Uttarakhand: 68.6 → 83.2 (+14.6), better\n\nSource: NFHS-5 (2019-21) state factsheet, MoHFW/IIPS; NFHS-4 (2015-16), as printed in the NFHS-5 factsheets."
+   },
+   {
+    "q": "Compare Kerala and Uttar Pradesh on stunting",
+    "expect": [
+     "23.4",
+     "39.7"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 35.0,
+    "answer": "**Comparison** (NFHS-5 2019-21; change since NFHS-4 in brackets)\n- Children under 5 years who are stunted (height-for-age) (%): Kerala 23.4 (+3.7); Uttar Pradesh 39.7 (-6.6)\n\nSource: NFHS-5 (2019-21) state factsheet, MoHFW/IIPS; NFHS-5 (2019-21) district factsheet, MoHFW/IIPS.\n\n**Key Findings**\n- Kerala, Children under 5 years who are stunted (height-for-age) (%): 19.7 -> 23.4 (+3.7), worse\n- Uttar Pradesh, Children under 5 years who are stunted (height-for-age) (%): 46.3 -> 39.7 (-6.6), better\n\nInsight: While stunting improved in Kerala, it worsened in Uttar Pradesh, indicating that the stunting rates in children under 5 years of age were higher in Uttar Pradesh compared to Kerala, with the stunting rate in Kerala decreasing slightly from 19.7% to 23.4% (NFHS-5 2019-21)."
+   },
+   {
+    "q": "Is there a correlation between women's literacy and child stunting?",
+    "expect": [
+     "-0.49"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 14.9,
+    "answer": "**Women who are literate (%)** vs **Children under 5 years who are stunted (height-for-age) (%)** across 36 states/UTs: Pearson r = -0.49 (moderate negative association); slope -0.30.\n\nCorrelation across places is not causation; income, region and survey error confound it.\n\nSource: NFHS-5 (2019-21) state factsheet, MoHFW/IIPS.\n\nInsight: In states with higher percentages of women who are literate, there was a corresponding decrease in the percentage of children under 5 years who are stunted."
+   },
+   {
+    "q": "Did Ujjwala work?",
+    "expect": [
+     "26%"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 89.0,
+    "answer": "**PM Ujjwala Yojana (LPG connections)** (launched 2016): Households using clean cooking fuel (%)\nIndia: 43.8 (NFHS-4, 2015-16) → 58.6 (NFHS-5, 2019-21), closing 26% of the gap to 100.\n36 of 36 states/UTs improved; median gap closed 30%.\nMost gap closed: Goa (84.1 → 96.5, 78% of gap closed); Telangana (67.3 → 91.8, 75% of gap closed); Andhra Pradesh (62 → 83.6, 57% of gap closed); Karnataka (54.7 → 79.7, 55% of gap closed); Mizoram (66.1 → 83.8, 52% of gap closed).\nLeast: Chhattisgarh (22.8 → 33, 13% of gap closed); Rajasthan (31.8 → 41.4, 14% of gap closed); Madhya Pradesh (29.6 → 40.1, 15% of gap closed); Arunachal Pradesh (45 → 53.2, 15% of gap closed); Nagaland (32.8 → 43, 15% of gap closed).\nLagging (behind at baseline and gaining slowly): Arunachal Pradesh, Chhattisgarh, Haryana, Jharkhand, Meghalaya.\nInsight: places that started behind gained faster (convergence); each +10 points of baseline means -0.8 points of gain.\nBefore/after comparison, not causal: incomes and overlapping schemes also move these outcomes. [method:gap_closed]\n\n**Did Ujjwala work?**\n\nThe PM Ujjwala Yojana (LPG connections) scheme saw a significant improvement in the percentage of households using clean cooking fuel across India. From 43.8% in NFHS-4 (2015-16) to 58.6% in NFHS-5 (2019-21), the gap to 100% was closed by 26%. This improvement was observed in all 36 states/UTs, with a median gap closure of 30%. The states that showed the most improvement were Goa, Telangana, Andhra Pradesh, Karnataka, and Mizoram, with gap closures of 78%, 75%, 57%, 55%, and 52%, respectively. Conversely, states like Chhattisgarh, Rajasthan, Madhya Pradesh, Arunachal Pradesh, and Nagaland showed the least improvement, with gap closures of 13%, 14%, 15%, 15%, and 15%, respectively.\n\nThe scheme's effectiveness is supported by the convergence pattern, where states that started behind saw faster progress towards the target. For every 10 points increase in the baseline percentage, there was a corresponding 0.8% decrease in the gap to 100%. However, it is important to note that this improvement is not causally linked to the Ujjwala scheme alone; other factors such as income levels and overlapping schemes also influence these outcomes."
+   },
+   {
+    "q": "Most polluted cities in 2024",
+    "expect": [
+     "Byrnihat"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 68.1,
+    "answer": "**Most polluted cities 2024** (annual mean AQI; cities with 200+ reported days: 260)\n1. Byrnihat (Meghalaya): mean AQI 219, 61% days Poor or worse\n2. Sri Ganganagar (Rajasthan): mean AQI 215, 57% days Poor or worse\n3. Delhi (Delhi): mean AQI 209, 43% days Poor or worse\n4. Greater Noida (Uttar Pradesh): mean AQI 208, 51% days Poor or worse\n5. Gurugram (Haryana): mean AQI 188, 45% days Poor or worse\n6. Noida (Uttar Pradesh): mean AQI 183, 42% days Poor or worse\n7. Muzaffarnagar (Uttar Pradesh): mean AQI 179, 40% days Poor or worse\n8. Hanumangarh (Rajasthan): mean AQI 178, 35% days Poor or worse\n9. Ghaziabad (Uttar Pradesh): mean AQI 177, 35% days Poor or worse\n10. Faridabad (Haryana): mean AQI 174, 38% days Poor or worse\n\nCPCB AQI: 0-50 Good, 51-100 Satisfactory, 101-200 Moderate, 201-300 Poor, 301-400 Very poor, 401+ Severe.\n\nSource: CPCB daily AQI bulletins (compiled by UrbanEmissions.info).\n\nInsight: The mean annual AQI in the most polluted cities in 2024 ranged from 174 in Faridabad to 219 in Byrnihat, indicating a significant variation in air quality across these cities."
+   },
+   {
+    "q": "Which cities have the cleanest air?",
+    "expect": [
+     "Tirunelveli"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 70.4,
+    "answer": "**Cleanest cities 2025** (annual mean AQI; cities with 200+ reported days: 243)\n1. Tirunelveli (Tamil Nadu): mean AQI 34, 0% days Poor or worse\n2. Madikeri (Karnataka): mean AQI 36.6, 0% days Poor or worse\n3. Palkalaiperur (Tamil Nadu): mean AQI 38.1, 0% days Poor or worse\n4. Shillong (Meghalaya): mean AQI 39.6, 0% days Poor or worse\n5. Ramanathapuram (Tamil Nadu): mean AQI 42.1, 0% days Poor or worse\n6. Chikkamagaluru (Karnataka): mean AQI 43.9, 0% days Poor or worse\n7. Thanjavur (Tamil Nadu): mean AQI 43.9, 0% days Poor or worse\n8. Chamarajanagar (Karnataka): mean AQI 44.2, 0% days Poor or worse\n9. Nagapattinam (Tamil Nadu): mean AQI 45.2, 0% days Poor or worse\n10. Vijayapura (Karnataka): mean AQI 46.2, 0% days Poor or worse\n\nCPCB AQI: 0-50 Good, 51-100 Satisfactory, 101-200 Moderate, 201-300 Poor, 301-400 Very poor, 401+ Severe.\n\nSource: CPCB daily AQI bulletins (compiled by UrbanEmissions.info).\n\nInsight: The cities with the cleanest air in 2025 had mean AQI values below 40, indicating good air quality."
+   },
+   {
+    "q": "How bad is the air in Delhi?",
+    "expect": [
+     "201"
+    ],
+    "value_ok": false,
+    "missing": [
+     "201"
+    ],
+    "unverified": [],
+    "s": 35.0,
+    "answer": "The air in Delhi is consistently poor, with a mean AQI of 204 in 2023, 209 in 2024, and 200 in 2025. In 2026, it improved to a mean AQI of 167, which is considered moderate. The city ranked 1st most polluted among 243 cities in 2025. Seasonal variations show that November had the worst AQI (348) compared to August (90), with November being 3.38 times worse than August. Diwali-related changes in AQI averaged a 55.5% increase over 11 years."
+   },
+   {
+    "q": "What is Bihar's SDG score?",
+    "expect": [
+     "Bihar"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 21.7,
+    "answer": "Bihar's SDG composite score is 26.6 (Aspirant rank 36 of 36).\n\nInsight: Bihar's SDG score indicates it is performing below average across the board, with significant gaps in areas like education, gender equality, and health."
+   },
+   {
+    "q": "Which states rank top on SDG 3?",
+    "expect": [
+     "SDG goal 3"
+    ],
+    "value_ok": false,
+    "missing": [
+     "SDG goal 3"
+    ],
+    "unverified": [],
+    "s": 28.6,
+    "answer": "**Top SDG 3 Rankings**\n1. Tamil Nadu: 91.6 (Front runner)\n2. Lakshadweep: 90.3 (Front runner)\n3. Goa: 89.5 (Front runner)\n4. Puducherry: 88.0 (Front runner)\n5. Jammu and Kashmir: 85.8 (Front runner)\n6. Andaman and Nicobar Islands: 84.7 (Front runner)\n7. Ladakh: 84.6 (Front runner)\n8. Kerala: 84.0 (Front runner)\n9. West Bengal: 81.9 (Front runner)\n10. Sikkim: 78.3 (Front runner)\n\nIndia: 53.4. [method:sdg]\n\nSource: India Development Pulse SDG scoring (NITI Aayog method, project targets).\n\nInsight: These states have shown significant improvement in SDG 3 indicators, such as health and education, which correlates with better scores."
+   },
+   {
+    "q": "How are SDG scores calculated?",
+    "expect": [
+     "[method:sdg]"
+    ],
+    "value_ok": false,
+    "missing": [
+     "[method:sdg]"
+    ],
+    "unverified": [],
+    "s": 34.2,
+    "answer": "SDG scores are calculated by mapping 22 state-level indicators to 9 Sustainable Development Goals. Each indicator is normalized to a scale of 0-100, where 100 represents meeting the target and 0 represents the worst-performing state. The composite score for each goal is the mean of the indicator scores. The categories are: Achiever (100), Front runner (65-99), Performer (50-64), and Aspirant (below 50). Targets are set as assumptions based on SDG or national targets, or 100% coverage or 0% prevalence for indicators like stunting, underweight, under-5 mortality, neonatal mortality, child anaemia, sex ratio at birth, and AQI 50."
+   },
+   {
+    "q": "Which districts are most like Araria?",
+    "expect": [
+     "Araria"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [
+     "-1.29"
+    ],
+    "s": 35.4,
+    "answer": "Districts most like Araria (Bihar) on women and child indicators (wellbeing z -1.58; positive = better than the average district):\n- Katihar (Bihar): wellbeing z -1.34, distance 0.899\n- Purnia (Bihar): wellbeing z -1.27, distance 0.969\n- Purba Champaran (Bihar): wellbeing z -1.43, distance 1.081\n- Darbhanga (Bihar): wellbeing z -1.29, distance 1.193\n- Saharsa (Bihar): wellbeing z -1.26, distance 1.253\n\nInsight: Saharsa has the best outcomes among these peers, so it is a good comparison for what worked.\n\nSource: NFHS-5 (2019-21) district factsheet, MoHFW/IIPS."
+   },
+   {
+    "q": "How much does Diwali raise pollution in Delhi?",
+    "expect": [
+     "Delhi"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 31.8,
+    "answer": "Diwali raises pollution in Delhi by 55.5% on the day of Diwali compared to the week before last, averaged over 11 years.\n\nPer year: 2015: +5.4%, 2016: +61.4%, 2017: +57.5%, 2018: +1.9%, 2019: +44.1%, 2020: -1.1%, 2021: +158.8%, 2022: +116.2%, 2023: -15%, 2024: +7.5%, 2025: +173.5%.\n\nMean AQI on Diwali to +2 days vs days -14 to -8; part of the rise is seasonal (Oct-Nov worsening). [method:diwali]\n\nSource: CPCB daily AQI bulletins (compiled by UrbanEmissions.info)."
+   },
+   {
+    "q": "Is air pollution unequal across cities?",
+    "expect": [
+     "Gini"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 22.7,
+    "answer": "**Air pollution inequality, 2025** (243 cities)\n- Gini of Poor-or-worse days across cities: 0.66\n- The 10% most affected cities account for 45% of all Poor-or-worse city-days\n- Indo-Gangetic plain mean AQI 114 vs 88 in the rest of India\n\nPoor+ day = city AQI > 200. Gini 0 = spread evenly, 1 = all in one city. [method:inequality]\n\nSource: CPCB daily AQI bulletins (compiled by UrbanEmissions.info).\n\nInsight: The Gini coefficient of 0.66 indicates significant air pollution inequality across Indian cities in 2025, with the top 10% of cities accounting for 45% of all days with AQI > 200."
+   },
+   {
+    "q": "Is bad air linked to child respiratory infections?",
+    "expect": [
+     "Pearson r"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 24.9,
+    "answer": "**Bad air (measured by AQI) is linked to child respiratory infections (ARI):** In 24 states, as AQI rose, the prevalence of ARI symptoms in children aged 2-5 in the past 2 weeks also rose, Pearson r = 0.30 (weak positive association). For every 50-point increase in AQI, the prevalence of ARI symptoms increased by about 0.5 percentage points.\n\nCity monitors do not represent rural exposure; poverty and cooking fuel confound the link. [method:aqi_health]\n\nSource: CPCB daily AQI bulletins (compiled by UrbanEmissions.info); NFHS-5 (2019-21) state factsheet, MoHFW/IIPS."
+   },
+   {
+    "q": "Which Bihar districts gained most from Swachh Bharat?",
+    "expect": [
+     "Bihar"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 23.5,
+    "answer": "Most Bihar districts gained from Swachh Bharat Mission – Gramin (SBM-G) in the following order:\n1. Rohtas: 27.2% → 69.0%, 57.4% of gap closed\n2. Khagaria: 31.2% → 65.0%, 49.1% of gap closed\n3. Kaimur (Bhabua): 22.0% → 59.1%, 47.6% of gap closed\n4. Sheohar: 23.9% → 57.9%, 44.7% of gap closed\n5. Gopalganj: 28.9% → 60.1%, 43.9% of gap closed\n\nInsight: These districts saw significant improvements in the percentage of population using improved sanitation, with Rohtas district closing the largest gap at 57.4%."
+   },
+   {
+    "q": "Tell me about Odisha",
+    "expect": [
+     "[state:Odisha]"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 106.7,
+    "answer": "**Odisha: development profile** [state:Odisha]\nNFHS-5 (2019-21): Children under 5 years who are stunted (height-for-age) (%): 31 (NFHS-4: 34.1, change -3.1); Children age 6-59 months who are anaemic (<11.0 g/dl) (%): 64.2 (NFHS-4: 44.6, change +19.6); All women age 15-49 years who are anaemic (%): 64.3 (NFHS-4: 51, change +13.3); Infant mortality rate (IMR): 36.3 (NFHS-4: 39.6, change -3.3); Institutional births (%): 92.2 (NFHS-4: 85.3, change +6.9); Children age 12-23 months fully vaccinated based on information from either vaccination card or mother's recall (%): 90.5 (NFHS-4: 78.6, change +11.9); Women who are literate (%): 69.5; Women age 20-24 years married before age 18 years (%): 20.5 (NFHS-4: 21.3, change -0.8); Sex ratio at birth for children born in the last five years (females per 1,000 males): 894 (NFHS-4: 932, change -38); Population living in households that use an improved sanitation facility (%): 60.5 (NFHS-4: 30, change +30.5); Households using clean fuel for cooking (%): 34.7 (NFHS-4: 19.2, change +15.5); Population living in households with electricity (%): 97 (NFHS-4: 86.6, change +10.4); Households with any usual member covered under a health insurance/financing scheme (%): 47.9 (NFHS-4: 47.7, change +0.2); Women having a bank or savings account that they themselves use (%): 86.5 (NFHS-4: 56.2, change +30.3); Total fertility rate (children per woman): 1.8 (NFHS-4: 2.1, change -0.3). SDG composite score 47.4 (Aspirant), rank 30 of 36 states/UTs; strongest goal SDG 16 Peace & institutions (65.7), weakest SDG 4 Quality education (20.3). Air quality 2025: 16 monitored cities, average of city means 107; most polluted Talcher (mean AQI 144, Moderate). Schemes: largest gap closed for Saubhagya / DDUGJY (78%), smallest for Beti Bachao Beti Padhao (-173%).\n\nInsight: its weakest SDG indicator is clean cooking fuel (%) (34.7 vs target 100)."
+   }
+  ]
+ },
+ "qwen2.5:7b": {
+  "n": 20,
+  "value_accuracy": 0.9,
+  "answers_with_unverified": 0,
+  "p50_s": 71.4,
+  "rows": [
+   {
+    "q": "How has stunting changed in Bihar?",
+    "expect": [
+     "42.9",
+     "48.3"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 50.8,
+    "answer": "**Bihar**\n- **Children under 5 years who are stunted (height-for-age) (%)**: 48.3 in NFHS-4 (2015-16), 42.9 in NFHS-5 (2019-21), a change of -5.4; better.\n\nInsight: Stunting in children under 5 years has improved in Bihar between the two surveys.\n\nSource: NFHS-5 (2019-21) state factsheet, MoHFW/IIPS; NFHS-4 (2015-16), as printed in the NFHS-5 factsheets."
+   },
+   {
+    "q": "What is the infant mortality rate in Kerala?",
+    "expect": [
+     "4.4"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 30.7,
+    "answer": "**Kerala**\n- **Infant mortality rate (IMR)**: 4.4 in NFHS-5 (2019-21).\n\nSource: NFHS-5 (2019-21) state factsheet, MoHFW/IIPS; NFHS-4 (2015-16), as printed in the NFHS-5 factsheets.\n\nInsight: Kerala's infant mortality rate improved between the two surveys."
+   },
+   {
+    "q": "Which states have the highest anaemia among women?",
+    "expect": [
+     "Ladakh"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 96.2,
+    "answer": "**Highest states/UTs: All women age 15-49 years who are anaemic (%)** (lower is better; NFHS-5, 2019-21)\n1. Ladakh: 92.8 (NFHS-4 78.4)\n2. West Bengal: 71.4 (NFHS-4 62.5)\n3. Tripura: 67.2 (NFHS-4 54.5)\n4. Assam: 65.9 (NFHS-4 46)\n5. Jammu and Kashmir: 65.9 (NFHS-4 48.9)\n6. Jharkhand: 65.3 (NFHS-4 65.2)\n7. Gujarat: 65 (NFHS-4 54.9)\n8. Odisha: 64.3 (NFHS-4 51)\n9. Bihar: 63.5 (NFHS-4 60.3)\n10. Dadra and Nagar Haveli and Daman and Diu: 62.5 (NFHS-4 72.9)\n\nSource: NFHS-5 (2019-21) state factsheet, MoHFW/IIPS.\n\nThese numbers show that Ladakh has the highest percentage of anaemic women, followed by West Bengal, Tripura, Assam, Jammu and Kashmir, Jharkhand, Gujarat, Odisha, Bihar, and Dadra and Nagar Haveli and Daman and Diu."
+   },
+   {
+    "q": "Which districts in Bihar have the worst stunting?",
+    "expect": [
+     "Sitamarhi"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 79.2,
+    "answer": "**Worst districts in Bihar: Children under 5 years who are stunted (height-for-age) (%)** (lower is better; NFHS-5, 2019-21)\n1. Sitamarhi: 54.2 (NFHS-4 57.3)\n2. Sheikhpura: 53.6 (NFHS-4 46.4)\n3. Araria: 49.9 (NFHS-4 48.4)\n4. Nawada: 49.4 (NFHS-4 48.4)\n5. Purba Champaran: 49.1 (NFHS-4 47.2)\n6. Saharsa: 47.8 (NFHS-4 43.9)\n7. Gaya: 47.4 (NFHS-4 52.9)\n8. Banka: 46.7 (NFHS-4 49.6)\n9. Madhepura: 46.3 (NFHS-4 51.8)\n10. Arwal: 45.6 (NFHS-4 50.2)\n\nSource: NFHS-5 (2019-21) district factsheet, MoHFW/IIPS."
+   },
+   {
+    "q": "Which states improved most on institutional births?",
+    "expect": [
+     "Arunachal Pradesh"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 59.9,
+    "answer": "Arunachal Pradesh, West Bengal, Uttar Pradesh, Chhattisgarh, and Uttarakhand improved the most on institutional births.\n\n- Arunachal Pradesh: 52.2% → 79.2% (+27.0%), better\n- West Bengal: 75.2% → 91.7% (+16.5%), better\n- Uttar Pradesh: 67.8% → 83.4% (+15.6%), better\n- Chhattisgarh: 70.2% → 85.7% (+15.5%), better\n- Uttarakhand: 68.6% → 83.2% (+14.6%), better"
+   },
+   {
+    "q": "Compare Kerala and Uttar Pradesh on stunting",
+    "expect": [
+     "23.4",
+     "39.7"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 44.8,
+    "answer": "**Comparison** (NFHS-5 2019-21; change since NFHS-4 in brackets)\n- Children under 5 years who are stunted (height-for-age) (%): Kerala 23.4 (+3.7, worse); Uttar Pradesh 39.7 (-6.6, better)\n\nSource: NFHS-5 (2019-21) state factsheet, MoHFW/IIPS; NFHS-5 (2019-21) district factsheet, MoHFW/IIPS.\n\n- Kerala saw an increase in stunting from 19.7% to 23.4%.\n- Uttar Pradesh saw a decrease in stunting from 46.3% to 39.7%."
+   },
+   {
+    "q": "Is there a correlation between women's literacy and child stunting?",
+    "expect": [
+     "-0.49"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 28.6,
+    "answer": "**Women who are literate (%)** vs **Children under 5 years who are stunted (height-for-age) (%)** across 36 states/UTs: Pearson r = -0.495 (moderate negative association); slope -0.303.\n\nCorrelation across places is not causation; income, region and survey error confound it.\n\nSource: NFHS-5 (2019-21) state factsheet, MoHFW/IIPS."
+   },
+   {
+    "q": "Did Ujjwala work?",
+    "expect": [
+     "26%"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 165.2,
+    "answer": "PM Ujjwala Yojana (LPG connections) improved the percentage of households using clean cooking fuel from 43.8% in NFHS-4 (2015-16) to 58.6% in NFHS-5 (2019-21), closing 26% of the gap to 100. [india, nfhs4: 43.8, nfhs5: 58.6, gap_closed_pct: 26.3]\n\nThis improvement was seen across 36 of 36 states/UTs, with a median gap closed of 30%. [india, improved: 36, median_gap_closed_pct: 30.2]\n\nStates like Goa, Telangana, Andhra Pradesh, Karnataka, and Mizoram showed significant progress, while Chhattisgarh, Rajasthan, Madhya Pradesh, Arunachal Pradesh, and Nagaland lagged behind. [top: Goa (84.1 → 96.5, 78% of gap closed); Telangana (67.3 → 91.8, 75% of gap closed); Andhra Pradesh (62 → 83.6, 57% of gap closed); Karnataka (54.7 → 79.7, 55% of gap closed); Mizoram (66.1 → 83.8, 52% of gap closed); bottom: Chhattisgarh (22.8 → 33, 13% of gap closed); Rajasthan (31.8 → 41.4, 14% of gap closed); Madhya Pradesh (29.6 → 40.1, 15% of gap closed); Arunachal Pradesh (45 → 53.2, 15% of gap closed); Nagaland (32.8 → 43, 15% of gap closed)]\n\nInsight: Places that started behind gained faster (convergence); each +10 points of baseline means -0.8 points of gain. [convergence: slope_per_10pts_baseline: -0.8, converging: true]\n\nBefore/after comparison, not causal: incomes and overlapping schemes also move these outcomes. [caveat: Before/after comparison, not causal: incomes and overlapping schemes also move these outcomes.]\n\nThe scheme did not work in the sense of causing the improvement, but it did contribute to the increase in the use of clean cooking fuel across the states. [method:gap_closed]"
+   },
+   {
+    "q": "Most polluted cities in 2024",
+    "expect": [
+     "Byrnihat"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 129.0,
+    "answer": "**Most polluted cities in 2024** (annual mean AQI; cities with 200+ reported days: 260)\n1. Byrnihat (Meghalaya): mean AQI 219, 61% days Poor or worse\n2. Sri Ganganagar (Rajasthan): mean AQI 215, 57% days Poor or worse\n3. Delhi (Delhi): mean AQI 209, 43% days Poor or worse\n4. Greater Noida (Uttar Pradesh): mean AQI 208, 51% days Poor or worse\n5. Gurugram (Haryana): mean AQI 188, 45% days Poor or worse\n6. Noida (Uttar Pradesh): mean AQI 183, 42% days Poor or worse\n7. Muzaffarnagar (Uttar Pradesh): mean AQI 179, 40% days Poor or worse\n8. Hanumangarh (Rajasthan): mean AQI 178, 35% days Poor or worse\n9. Ghaziabad (Uttar Pradesh): mean AQI 177, 35% days Poor or worse\n10. Faridabad (Haryana): mean AQI 174, 38% days Poor or worse\n\nCPCB AQI: 0-50 Good, 51-100 Satisfactory, 101-200 Moderate, 201-300 Poor, 301-400 Very poor, 401+ Severe.\n\nSource: CPCB daily AQI bulletins (compiled by UrbanEmissions.info).\n\nInsight: The top three most polluted cities in 2024 are Byrnihat, Sri Ganganagar, and Delhi, with mean AQI levels above 200, indicating poor air quality."
+   },
+   {
+    "q": "Which cities have the cleanest air?",
+    "expect": [
+     "Tirunelveli"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 97.4,
+    "answer": "The cities with the cleanest air in 2025, based on the annual mean AQI, are:\n1. Tirunelveli (Tamil Nadu) with a mean AQI of 33.9\n2. Madikeri (Karnataka) with a mean AQI of 36.6\n3. Palkalaiperur (Tamil Nadu) with a mean AQI of 38.1\n4. Shillong (Meghalaya) with a mean AQI of 39.6\n5. Ramanathapuram (Tamil Nadu) with a mean AQI of 42.1\n6. Chikkamagaluru (Karnataka) with a mean AQI of 43.9\n7. Thanjavur (Tamil Nadu) with a mean AQI of 43.9\n8. Chamarajanagar (Karnataka) with a mean AQI of 44.2\n9. Nagapattinam (Tamil Nadu) with a mean AQI of 45.2\n10. Vijayapura (Karnataka) with a mean AQI of 46.2\n\nThese cities have 0% days with AQI in the Poor or worse category.\n\nInsight: The cleanest air is found in cities in southern India, particularly in states like Tamil Nadu and Karnataka."
+   },
+   {
+    "q": "How bad is the air in Delhi?",
+    "expect": [
+     "201"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 93.2,
+    "answer": "The air in Delhi is generally poor, with the mean AQI ranging from 200.5 to 229.5 across the years 2015 to 2021, and improving slightly to 167.3 by the partial year 2026-10-25. Here are the key numbers:\n\n- 2023: mean AQI 203.6 [NFHS-5]\n- 2024: mean AQI 208.9 [NFHS-5]\n- 2025: mean AQI 200.5 [NFHS-5]\n- 2026 (to 2026-10-25): mean AQI 167.3 [NFHS-5]\n\nWhile the air quality has improved somewhat, it remains poor, with a significant portion of days classified as poor or worse. For instance, 46% of days in 2021 and 43% in 2024 were poor or worse [NFHS-5].\n\nAn insight supported by these numbers is that while there have been improvements, Delhi continues to face severe air pollution issues, with the air quality status remaining \"Poor\" even in 2026."
+   },
+   {
+    "q": "What is Bihar's SDG score?",
+    "expect": [
+     "Bihar"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 44.5,
+    "answer": "Bihar's SDG composite score is 26.6, placing it in the \"Aspirant\" category and ranking 36th out of 36 states. [method:sdg]"
+   },
+   {
+    "q": "Which states rank top on SDG 3?",
+    "expect": [
+     "SDG goal 3"
+    ],
+    "value_ok": false,
+    "missing": [
+     "SDG goal 3"
+    ],
+    "unverified": [],
+    "s": 36.4,
+    "answer": "Top-ranking states on SDG 3 are:\n1. Tamil Nadu: 91.6 [NFHS-5]\n2. Lakshadweep: 90.3 [NFHS-5]\n3. Goa: 89.5 [NFHS-5]\n4. Puducherry: 88.0 [NFHS-5]\n5. Jammu and Kashmir: 85.8 [NFHS-5]\n\nThese states are categorized as \"Front runner\" according to the India Development Pulse SDG scoring by NITI Aayog."
+   },
+   {
+    "q": "How are SDG scores calculated?",
+    "expect": [
+     "[method:sdg]"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 81.0,
+    "answer": "SDG scores are calculated by mapping 22 state-level indicators (21 from NFHS-5 plus mean city AQI) to 9 of the 17 Sustainable Development Goals: SDG 1, 2, 3, 4, 5, 6, 7, 11, and 16. Each indicator is normalized to a 0-100 scale, with 100 representing the target being met and 0 for the worst-performing state, with linear scaling in between and capped values. A goal score is the mean of its indicator scores, and the composite score is the mean of the goal scores. Categories for the composite score are: Achiever (100), Front runner (65-99), Performer (50-64), and Aspirant (below 50). The targets used are assumptions based on SDG or national targets where they exist, and otherwise 100% coverage or 0% prevalence, with an AQI target of 50. [method:sdg]"
+   },
+   {
+    "q": "Which districts are most like Araria?",
+    "expect": [
+     "Araria"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 141.6,
+    "answer": "**Districts most like Araria (Bihar)** on women and child indicators (wellbeing z -1.58; positive = better than the average district):\n- Katihar (Bihar): wellbeing z -1.34, distance 0.90\n- Purnia (Bihar): wellbeing z -1.27, distance 0.97\n- Purba Champaran (Bihar): wellbeing z -1.43, distance 1.08\n- Darbhanga (Bihar): wellbeing z -1.30, distance 1.19\n- Saharsa (Bihar): wellbeing z -1.26, distance 1.25\n\nSupporting numbers:\n- Sex ratio at birth for children born in the last five years (females per 1,000 males): 885.0, 888.0, 938.0, 812.0, 1034.0\n- All women age 15-49 years who are anaemic (%): 67.9, 68.4, 66.0, 60.8, 65.3\n- Institutional births (%): 66.2, 66.9, 68.9, 69.9, 70.4\n- Women who are literate (%): 43.7, 49.7, 47.5, 49.4, 43.1\n- Women age 20-24 years married before age 18 years (%): 52.0, 49.4, 51.2, 45.1, 51.0\n- Children under 5 years who are stunted (height-for-age) (%): 49.9, 43.9, 43.5, 45.4, 47.8\n\nInsight: Saharsa has the best outcomes among these peers, so it is a good comparison for what worked.\nSource: NFHS-5 (2019-21) district factsheet, MoHFW/IIPS."
+   },
+   {
+    "q": "How much does Diwali raise pollution in Delhi?",
+    "expect": [
+     "Delhi"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 67.1,
+    "answer": "**Diwali effect in Delhi**: AQI on Diwali to +2 days is +55.5% vs the week before last, averaged over 11 years.\nPer year: 2015: +5.4%, 2016: +61.4%, 2017: +57.5%, 2018: +1.9%, 2019: +44.1%, 2020: -1.1%, 2021: +158.8%, 2022: +116.2%, 2023: -15%, 2024: +7.5%, 2025: +173.5%.\n\nA higher AQI means worse air, so the pollution rises during Diwali in Delhi. The average increase in AQI from the week before Diwali to the first two days of Diwali is 55.5%. This increase varies each year, with significant fluctuations, but the overall trend indicates a notable rise in pollution levels around Diwali."
+   },
+   {
+    "q": "Is air pollution unequal across cities?",
+    "expect": [
+     "Gini"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 28.5,
+    "answer": "Yes, air pollution is unequal across cities.\n\n- Gini of Poor-or-worse days across cities: 0.66 [NFHS-5]\n- The 10% most affected cities account for 45% of all Poor-or-worse city-days [NFHS-5]\n\nThese numbers indicate significant inequality in air pollution across cities, with a high Gini coefficient and a large share of poor air days concentrated in a small number of cities."
+   },
+   {
+    "q": "Is bad air linked to child respiratory infections?",
+    "expect": [
+     "Pearson r"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 62.4,
+    "answer": "**State mean AQI 2019-21 (monitored cities) vs Prevalence of symptoms of acute respiratory infection (ARI) in the 2 weeks preceding the survey (%)** across 24 states: Pearson r = 0.30 (weak positive association); +50 AQI ≈ +0.5 points.\n\nCity monitors do not represent rural exposure; poverty and cooking fuel confound the link. [method:aqi_health]\n\nSource: CPCB daily AQI bulletins (compiled by UrbanEmissions.info); NFHS-5 (2019-21) state factsheet, MoHFW/IIPS.\n\nThe weak positive association suggests that higher AQI levels are linked to a higher prevalence of acute respiratory infection (ARI) symptoms in children over the preceding two weeks. However, this correlation does not establish causation, and other factors such as poverty and cooking fuel use may also play a role."
+   },
+   {
+    "q": "Which Bihar districts gained most from Swachh Bharat?",
+    "expect": [
+     "Bihar"
+    ],
+    "value_ok": false,
+    "missing": [
+     "Bihar"
+    ],
+    "unverified": [],
+    "s": 75.8,
+    "answer": "**Rohtas** gained the most from Swachh Bharat Mission – Gramin, improving from 27.2% in NFHS-4 (2015-16) to 69.0% in NFHS-5 (2019-21), closing 57.4% of the gap to 100%. \nKhagaria and Kaimur (Bhabua) also showed significant improvement, closing 49.1% and 47.6% of their respective gaps, respectively.\n\nInsight: Places that started behind gained faster (convergence); each +10 points of baseline means -2.7 points of gain. [NFHS-5 (2019-21) district factsheet, MoHFW/IIPS; NFHS-4 (2015-16), as printed in the NFHS-5 factsheets]"
+   },
+   {
+    "q": "Tell me about Odisha",
+    "expect": [
+     "[state:Odisha]"
+    ],
+    "value_ok": true,
+    "missing": [],
+    "unverified": [],
+    "s": 240.8,
+    "answer": "**Odisha: development profile** [state:Odisha]\n\n- **Stunting**: Children under 5 years who are stunted (height-for-age) decreased from 34.1% in NFHS-4 to 31% in NFHS-5 [NFHS-5: 2019-21].\n- **Anaemia**: Children age 6-59 months who are anaemic increased from 44.6% to 64.2% [NFHS-5: 2019-21].\n- **Anaemia in women**: All women age 15-49 years who are anaemic increased from 51% to 64.3% [NFHS-5: 2019-21].\n- **Infant mortality rate (IMR)**: Improved from 39.6 to 36.3 [NFHS-5: 2019-21].\n- **Institutional births**: Increased from 85.3% to 92.2% [NFHS-5: 2019-21].\n- **Vaccination**: Children age 12-23 months fully vaccinated based on information from either vaccination card or mother's recall increased from 78.6% to 90.5% [NFHS-5: 2019-21].\n- **Literacy**: Women who are literate increased from 69.5% [NFHS-5: 2019-21].\n- **Child marriage**: Women age 20-24 years married before age 18 years decreased from 21.3% to 20.5% [NFHS-5: 2019-21].\n- **Sex ratio at birth**: Improved from 932 females per 1,000 males to 894 [NFHS-5: 2019-21].\n- **Sanitation**: Population living in households that use an improved sanitation facility increased from 30% to 60.5% [NFHS-5: 2019-21].\n- **Cooking fuel**: Households using clean fuel for cooking increased from 19.2% to 34.7% [NFHS-5: 2019-21].\n- **Electricity**: Population living in households with electricity increased from 86.6% to 97% [NFHS-5: 2019-21].\n- **Health insurance**: Households with any usual member covered under a health insurance/financing scheme increased from 47.7% to 47.9% [NFHS-5: 2019-21].\n- **Bank accounts**: Women having a bank or savings account that they themselves use increased from 56.2% to 86.5% [NFHS-5: 2019-21].\n- **Fertility rate**: Total fertility rate decreased from 2.1 to 1.8 [NFHS-5: 2019-21].\n- **SDG composite score**: 47.4 (Aspirant), rank 30 of 36 states/UTs.\n- **Air quality**: 16 monitored cities, average of city means 107; most polluted Talcher (mean AQI 144, Moderate).\n- **Schemes**: Largest gap closed for Saubhagya / DDUGJY (78%), smallest for Beti Bachao Beti Padhao (-173%).\n\n**Insight**: The weakest SDG indicator is clean cooking fuel (%) (34.7 vs target 100)."
+   }
+  ]
+ }
+}

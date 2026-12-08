@@ -83,3 +83,13 @@ def test_chat_server_planner_mode_and_page():
     r = c.post("/api/ask", json={"question": "What is Bihar's SDG score?", "mode": "planner"}).json()
     assert r["mode"] == "planner" and "26.6" in r["answer"]
     assert c.post("/api/ask", json={"question": " ", "mode": "planner"}).status_code == 400
+
+
+def test_facts_keep_the_draft_and_catch_a_misquoted_value(tools, monkeypatch):
+    from agent.local_agent import Planner
+
+    monkeypatch.setattr(genai, "MAX_FACTS_CHARS", 200)          # force the tool JSON to be trimmed
+    facts, draft, _ = genai.gather_facts(Planner(tools, quiet=True), "Which districts are most like Araria?")
+    assert draft in facts and "…(truncated)" in facts
+    # Darbhanga's z is -1.298, printed as -1.30; a model that writes -1.29 (seen with qwen2.5:3b) is flagged
+    assert "-1.30" in draft and genai.check_numbers("Darbhanga: wellbeing z -1.29", facts) == ["-1.29"]

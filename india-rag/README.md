@@ -152,6 +152,16 @@ Search takes about 11 ms (p50) on a CPU.
 On 20 end-to-end questions, the planner called the right tool for 20 of 20, and the expected value was in the answer for 20 of 20.
 The expected values are computed independently from the raw JSON.
 
+Generative answers (`scripts/evaluate_llm.py`, grounded mode, same 20 questions, 4-core CPU): see `results/eval_llm.md`.
+
+| model | expected value in answer | answers with an unverified number | p50 latency |
+|---|---|---|---|
+| qwen2.5:3b | 85% | 1 of 20 (a real misquote, caught) | 34 s |
+| qwen2.5:7b | 90% | 0 of 20 | 71 s |
+
+Checked by hand, no miss gives a wrong number as fact. The misses are omitted phrases ("SDG goal 3", "Bihar", a card
+citation) or an evaluation rounding case (Delhi AQI 200.5).
+
 ## Limitations
 
 - **Old survey data.** NFHS-5 dates from 2019-21. "Change" means NFHS-4 → NFHS-5. District data covers only the 21 phase-1

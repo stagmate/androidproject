@@ -171,12 +171,15 @@ def gather_facts(planner, question: str) -> tuple[str, str, bool]:
         res = annotate_changes(t.get("result"))
         key_findings(res, out=findings)
         parts.append(f"## tool {t['tool']}({json.dumps(t['args'], ensure_ascii=False)})\n{_compact(res)}")
-    parts.append(f"## analyst draft (correct, may be reworded)\n{draft}")
+    tool_text = "\n\n".join(parts)
+    if len(tool_text) > MAX_FACTS_CHARS:          # trim raw tool JSON only; draft and findings stay whole
+        tool_text = tool_text[:MAX_FACTS_CHARS] + "…(truncated)"
+    tail = [f"## analyst draft (correct, may be reworded)\n{draft}"]
     if findings:
-        parts.append("## key findings (NFHS-4 2015-16 -> NFHS-5 2019-21; better/worse already accounts for direction)\n"
-                     + "\n".join(f"- {x}" for x in findings[:25]))
-    facts = "\n\n".join(parts)
-    return facts[:MAX_FACTS_CHARS], draft, specific
+        tail.append("## key findings (NFHS-4 2015-16 -> NFHS-5 2019-21; better/worse already accounts for direction)\n"
+                    + "\n".join(f"- {x}" for x in findings[:25]))
+    facts = "\n\n".join([tool_text, *tail]) if tool_text else "\n\n".join(tail)
+    return facts, draft, specific
 
 
 # --------------------------------------------------------------------------- answering
