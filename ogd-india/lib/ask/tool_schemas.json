@@ -1,0 +1,353 @@
+[
+ {
+  "name": "search_development_knowledge",
+  "description": "Search the local knowledge base about India's development data: indicator definitions, methods (SDG scoring, scheme gap-closed, Diwali/season AQI analysis), scheme summaries, and profile cards for every state, NFHS-5 district and AQI city. Use for 'what/why/how' questions and context. Returns cited cards.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "query": {
+     "type": "string"
+    },
+    "k": {
+     "type": "integer",
+     "default": 5,
+     "minimum": 1,
+     "maximum": 15
+    },
+    "kind": {
+     "type": "string",
+     "enum": [
+      "method",
+      "indicator",
+      "scheme",
+      "sdg_goal",
+      "state",
+      "district",
+      "city"
+     ],
+     "description": "Optional filter on card type."
+    },
+    "state": {
+     "type": "string",
+     "description": "Optional filter: only cards about this state."
+    }
+   },
+   "required": [
+    "query"
+   ]
+  }
+ },
+ {
+  "name": "get_indicator",
+  "description": "Exact NFHS-5 value of one indicator for India, a state or a district, with the NFHS-4 value, the change, urban/rural split (states), the national value and the rank. Indicator can be a short name like 'stunting', 'sanitation', 'child marriage', 'women anaemia', 'institutional births', 'infant mortality'.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "place": {
+     "type": "string",
+     "description": "India, a state (e.g. 'Bihar') or a district ('Patna' or 'Aurangabad, Bihar')."
+    },
+    "indicator": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "place",
+    "indicator"
+   ]
+  }
+ },
+ {
+  "name": "rank_places",
+  "description": "Rank states, or districts (optionally within one state), by an NFHS-5 indicator. order: best, worst, highest or lowest.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "indicator": {
+     "type": "string"
+    },
+    "level": {
+     "type": "string",
+     "enum": [
+      "state",
+      "district"
+     ],
+     "default": "state"
+    },
+    "order": {
+     "type": "string",
+     "enum": [
+      "best",
+      "worst",
+      "highest",
+      "lowest"
+     ],
+     "default": "best"
+    },
+    "n": {
+     "type": "integer",
+     "default": 10,
+     "minimum": 1,
+     "maximum": 50
+    },
+    "state": {
+     "type": "string",
+     "description": "For level=district: only districts in this state."
+    }
+   },
+   "required": [
+    "indicator"
+   ]
+  }
+ },
+ {
+  "name": "biggest_changes",
+  "description": "States or districts with the largest improvements and declines in an indicator from NFHS-4 (2015-16) to NFHS-5 (2019-21).",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "indicator": {
+     "type": "string"
+    },
+    "level": {
+     "type": "string",
+     "enum": [
+      "state",
+      "district"
+     ],
+     "default": "state"
+    },
+    "n": {
+     "type": "integer",
+     "default": 5,
+     "minimum": 1,
+     "maximum": 30
+    },
+    "state": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "indicator"
+   ]
+  }
+ },
+ {
+  "name": "compare_places",
+  "description": "Side-by-side NFHS-5 and NFHS-4 values for several places and indicators.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "places": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 2,
+     "maxItems": 8
+    },
+    "indicators": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1,
+     "maxItems": 8
+    }
+   },
+   "required": [
+    "places",
+    "indicators"
+   ]
+  }
+ },
+ {
+  "name": "correlate_indicators",
+  "description": "Pearson correlation and slope between two NFHS-5 indicators across states or districts (an insight tool, not causal).",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "x": {
+     "type": "string"
+    },
+    "y": {
+     "type": "string"
+    },
+    "level": {
+     "type": "string",
+     "enum": [
+      "state",
+      "district"
+     ],
+     "default": "state"
+    }
+   },
+   "required": [
+    "x",
+    "y"
+   ]
+  }
+ },
+ {
+  "name": "sdg_scores",
+  "description": "SDG scores for India or a state: composite, category, rank, every goal score (and NFHS-4 score), weakest indicators.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "state": {
+     "type": "string",
+     "default": "India"
+    }
+   }
+  }
+ },
+ {
+  "name": "sdg_ranking",
+  "description": "Rank states by SDG composite score, or by one goal's score (goal = 1-17).",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "goal": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 17
+    },
+    "n": {
+     "type": "integer",
+     "default": 10
+    }
+   }
+  }
+ },
+ {
+  "name": "scheme_effect",
+  "description": "Effect of a government scheme on its headline outcome, NFHS-4 to NFHS-5: India change, % of gap to target closed, states/districts improved, convergence, top/bottom/lagging places. Omit scheme for an overview of all 10 schemes. Schemes: sbm (Swachh Bharat), ujjwala, saubhagya, pmjay, jandhan, indradhanush, jsy, jjm (Jal Jeevan), poshan, bbbp.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "scheme": {
+     "type": "string"
+    },
+    "level": {
+     "type": "string",
+     "enum": [
+      "state",
+      "district"
+     ],
+     "default": "state"
+    },
+    "state": {
+     "type": "string",
+     "description": "For level=district: only this state's districts."
+    },
+    "n": {
+     "type": "integer",
+     "default": 5
+    }
+   }
+  }
+ },
+ {
+  "name": "city_air_quality",
+  "description": "A city's AQI history: yearly mean AQI, % Poor-or-worse days, rank among cities, Diwali effect, monthly seasonal profile.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "city": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "city"
+   ]
+  }
+ },
+ {
+  "name": "air_quality_ranking",
+  "description": "Most (order=worst) or least (order=best) polluted cities by annual mean AQI in a year (default: last full year), optionally within a state.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "year": {
+     "type": "integer"
+    },
+    "order": {
+     "type": "string",
+     "enum": [
+      "worst",
+      "best"
+     ],
+     "default": "worst"
+    },
+    "n": {
+     "type": "integer",
+     "default": 10
+    },
+    "state": {
+     "type": "string"
+    }
+   }
+  }
+ },
+ {
+  "name": "air_inequality",
+  "description": "How unequally bad-air days are spread across cities in a year (Gini, top-10% share) and Indo-Gangetic plain vs rest of India.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "year": {
+     "type": "integer"
+    }
+   }
+  }
+ },
+ {
+  "name": "diwali_effect",
+  "description": "AQI change around Diwali for a city (per year) or, without city, the cities with the largest average rise.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "city": {
+     "type": "string"
+    },
+    "n": {
+     "type": "integer",
+     "default": 10
+    }
+   }
+  }
+ },
+ {
+  "name": "air_vs_health",
+  "description": "Correlation across states between mean city AQI (2019-21) and an NFHS-5 indicator such as ARI symptoms, child anaemia, stunting.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "indicator": {
+     "type": "string",
+     "default": "ari"
+    }
+   }
+  }
+ },
+ {
+  "name": "similar_districts",
+  "description": "Districts most similar to a given district on women and child indicators, with a wellbeing z-score.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "district": {
+     "type": "string",
+     "description": "e.g. 'Araria' or 'Aurangabad, Bihar'"
+    },
+    "n": {
+     "type": "integer",
+     "default": 5
+    }
+   },
+   "required": [
+    "district"
+   ]
+  }
+ }
+]
