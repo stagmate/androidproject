@@ -11,13 +11,15 @@ const PROJECTS = [
     body: "Did Saubhagya, Swachh Bharat, Ujjwala, PM-JAY, Jan Dhan and Mission Indradhanush move outcomes? Gap closed by state and district; add spending to get cost per point." },
   { href: "/women", tag: "NFHS-5 districts", title: "Women & Child Development Lens",
     body: "Cluster 341 districts on sex ratio, anaemia, schooling, child marriage, institutional births and stunting, and find districts that look alike." },
+  { href: "/ask", tag: "All of the above", title: "Ask the data",
+    body: "Type a question in plain English. A rule-based planner runs the right analysis over the same data and answers with exact numbers and cited sources." },
 ];
 
 export default function Home() {
   return (
     <>
       <h1>India Development Pulse</h1>
-      <p className="lede">Five projects built on India's open government data (OGD Platform India and the surveys and bulletins it republishes).
+      <p className="lede">Five projects, and a question box, built on India's open government data (OGD Platform India and the surveys and bulletins it republishes).
         Each page explains its sources and methods and has a table view of every chart.</p>
       <div className="grid g2 hub">
         {PROJECTS.map((p) => (

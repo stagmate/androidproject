@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 
 const LINKS = [
   ["/kisan", "Kisan Price"], ["/air", "Air Quality"], ["/sdg", "SDG Tracker"],
-  ["/schemes", "Schemes"], ["/women", "Women & Child"],
+  ["/schemes", "Schemes"], ["/women", "Women & Child"], ["/ask", "Ask"],
 ];
 
 export default function Nav() {

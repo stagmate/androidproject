@@ -49,6 +49,11 @@ python scripts/evaluate.py             # writes results/eval.md
 python agent/local_agent.py "How has stunting changed in Bihar?"
 python agent/local_agent.py "Which districts are most like Araria?"
 python agent/local_agent.py "Did Ujjwala work?"
+
+# Website Ask page (ogd-india/app/ask) runs a JavaScript port of this planner with keyword search.
+# After changing cards, the planner or the data, refresh its files and the parity reference:
+python scripts/export_cards.py && python scripts/export_ask_reference.py
+(cd ../ogd-india && npm test)
 ```
 
 The parity test needs Node.js 18+, because it runs the dashboard's own JavaScript.

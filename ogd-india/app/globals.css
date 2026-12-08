@@ -75,3 +75,23 @@ footer { color: var(--text-secondary); font-size: 0.8rem; padding: 24px 0; }
 .bar-bg { height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; margin-top: 6px; }
 .bar-bg > div { height: 100%; background: var(--seq-400); border-radius: 3px; }
 details summary { cursor: pointer; color: var(--text-secondary); }
+.askbar { display: flex; gap: 8px; margin-bottom: 16px; }
+.askbar input { flex: 1; min-width: 0; font-size: 1rem; min-height: 44px; }
+.askbar button { min-width: 88px; min-height: 44px; }
+.answer p { margin: 0 0 10px; }
+.answer ul, .answer ol { margin: 0 0 12px; padding-left: 22px; }
+.answer li { margin-bottom: 3px; }
+.answer .insight { border-left: 4px solid var(--accent); background: var(--surface-2); padding: 8px 12px; border-radius: 6px; }
+.badge.cite { text-decoration: none; color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.74rem; white-space: normal; }
+.how { margin-top: 8px; border-top: 1px solid var(--border); padding-top: 8px; }
+.how summary, .cards-cited summary { cursor: pointer; }
+.how table { margin-top: 8px; }
+.how code { word-break: break-word; }
+.cards-cited { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+.cards-cited details { margin-bottom: 6px; }
+.cards-cited details p { margin: 6px 0 0 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { text-align: left; font-size: 0.88rem; min-height: 34px; padding: 5px 10px; border-radius: 999px; }
+.chips button:hover { border-color: var(--accent); }
+.cards-cited details { scroll-margin-top: 70px; }
+@media (min-width: 900px) { .examples { grid-template-columns: 1fr 1fr; } }

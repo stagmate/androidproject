@@ -153,8 +153,8 @@ class Planner:
     def search(self, q, kind=None):
         hits = self.context(q, k=4, kind=kind)
         if not hits:
-            return "I couldn't find anything relevant in the local knowledge base."
-        out = [f"From the local knowledge base:"]
+            return "I couldn't find anything relevant in the knowledge base. Try naming a state, district, city, indicator or scheme."
+        out = [f"From the knowledge base:"]
         for h in hits[:3]:
             body = h["text"].split(". ", 1)[-1]
             out.append(f"- **{h['title']}** [{h['id']}]: {body[:600]}{'…' if len(body) > 600 else ''}")
