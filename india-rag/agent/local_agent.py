@@ -5,13 +5,14 @@ Two modes:
 
 * ``--llm none``   (default): a deterministic planner. It routes the question to the right tools,
                    runs them and writes a cited answer. No model needed, reproducible on any laptop.
-* ``--llm ollama`` : a real tool-calling loop against a local LLM served by Ollama on 127.0.0.1:11434
-                   (e.g. ``ollama pull qwen2.5:7b``). The LLM chooses the tools. This is the same
-                   protocol Yankee AI uses with the MCP / HTTP tool servers.
+* ``--llm ollama`` : generative answers from a free local LLM served by Ollama on 127.0.0.1:11434
+                   (``ollama pull qwen2.5:7b``; qwen2.5:3b is faster). Default ``--mode grounded``: the planner retrieves the
+                   facts, the LLM writes the answer from them, and any number not in the facts is flagged.
+                   ``--mode agent``: the LLM chooses the tools itself (see agent/genai.py).
 
     python agent/local_agent.py "How has stunting changed in Bihar?"
     python agent/local_agent.py "Which districts are most like Araria?"
-    python agent/local_agent.py --llm ollama --model qwen2.5:7b "Did Ujjwala work in the north-east?"
+    python agent/local_agent.py --llm ollama "Did Ujjwala work in the north-east?"
 """
 from __future__ import annotations
 
@@ -20,7 +21,6 @@ import json
 import os
 import re
 import sys
-import urllib.request
 from pathlib import Path
 
 os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
@@ -28,7 +28,7 @@ os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
 os.environ.setdefault("HF_HUB_DISABLE_IMPLICIT_TOKEN", "1")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from indiarag.tools import TOOL_SCHEMAS, IndiaTools  # noqa: E402
+from indiarag.tools import IndiaTools  # noqa: E402
 
 SYSTEM = ("You are an analyst of India's development data running on a local machine. Use the tools for every number: "
           "get_indicator, rank_places, biggest_changes, compare_places, sdg_scores, scheme_effect, city_air_quality and the "
@@ -70,7 +70,7 @@ class Planner:
     def call(self, name, **args):
         args = {k: v for k, v in args.items() if v is not None}
         res = self.t.call(name, args)
-        self.trace.append({"tool": name, "args": args, "error": res.get("error")})
+        self.trace.append({"tool": name, "args": args, "error": res.get("error"), "result": res})
         log("tool", f"{name}({json.dumps(args, ensure_ascii=False)})" + (f" -> ERROR {res['error']}" if "error" in res else ""), self.quiet)
         return res
 
@@ -366,45 +366,21 @@ class Planner:
         return out
 
 
-# =========================================================================== Ollama tool loop
-def ollama_chat(model: str, messages: list, host: str) -> dict:
-    body = json.dumps({"model": model, "messages": messages, "stream": False, "options": {"temperature": 0},
-                       "tools": [{"type": "function", "function": t} for t in TOOL_SCHEMAS]}).encode()
-    req = urllib.request.Request(f"{host}/api/chat", body, {"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=600) as r:
-        return json.loads(r.read())["message"]
-
-
-def llm_run(tools: IndiaTools, question: str, model: str, host: str, max_steps: int = 8) -> str:
-    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
-    for _ in range(max_steps):
-        msg = ollama_chat(model, messages, host)
-        messages.append(msg)
-        calls = msg.get("tool_calls") or []
-        if not calls:
-            return msg.get("content", "")
-        for c in calls:
-            fn = c["function"]
-            args = fn.get("arguments") or {}
-            if isinstance(args, str):
-                args = json.loads(args)
-            result = tools.call(fn["name"], args)
-            log("tool", f"{fn['name']}({json.dumps(args, ensure_ascii=False)})" + (f" -> ERROR {result['error']}" if "error" in result else ""))
-            messages.append({"role": "tool", "content": json.dumps(result, ensure_ascii=False)[:8000]})
-    return "(stopped after max_steps)"
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("question")
     ap.add_argument("--llm", choices=["none", "ollama"], default="none")
+    ap.add_argument("--mode", choices=["grounded", "agent"], default="grounded",
+                    help="with --llm ollama: grounded = planner retrieves, LLM writes (default); agent = LLM picks tools")
     ap.add_argument("--model", default="qwen2.5:7b")
     ap.add_argument("--ollama-host", default="http://127.0.0.1:11434")
     ap.add_argument("--quiet", action="store_true", help="hide the tool trace")
     a = ap.parse_args()
     tools = IndiaTools()
     if a.llm == "ollama":
-        out = llm_run(tools, a.question, a.model, a.ollama_host)
+        from agent.genai import agent_answer, format_result, grounded_answer
+        run = grounded_answer if a.mode == "grounded" else agent_answer
+        out = format_result(run(tools, a.question, a.model, a.ollama_host, quiet=a.quiet))
     else:
         out = Planner(tools, a.quiet).answer(a.question)
     print("\n" + out)

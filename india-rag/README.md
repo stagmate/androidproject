@@ -90,7 +90,7 @@ cite card ids, and state caveats.
 
 - `--llm none` (default) is a deterministic planner. It routes the question to the right tools and writes a cited answer with no
   model at all.
-- `--llm ollama --model qwen2.5:7b` is a real tool-calling loop against a local Ollama model, using the same tool schemas Yankee AI sees.
+- `--llm ollama` gives **generative answers from a free, local LLM** (Ollama, default `qwen2.5:7b`). See below.
 
 Example (`--llm none`):
 
@@ -102,6 +102,39 @@ $ python agent/local_agent.py "Which districts in Bihar have the worst stunting?
 2. Sheikhpura: 53.6 (NFHS-4 46.4)
 ...
 ```
+
+## Generative answers with a local LLM (free, private)
+
+```bash
+# install Ollama (https://ollama.com/download), then:
+ollama serve &
+ollama pull qwen2.5:7b                 # 4.7 GB; qwen2.5:3b (1.9 GB) is about 2x faster but writes weaker insights
+
+python agent/local_agent.py --llm ollama "Compare Kerala and Uttar Pradesh on stunting and institutional births"
+python server/chat_server.py           # chat page on http://127.0.0.1:8767
+```
+
+`agent/genai.py` does retrieve-then-generate. Small models are good writers and poor tool-pickers, so the model is not
+asked to choose tools:
+
+1. **Retrieve.** The deterministic planner picks the analytics tools and knowledge cards (20/20 correct tools in the
+   evaluation) and runs them.
+2. **Annotate.** Code labels every NFHS-4 → NFHS-5 change as better, worse or no change, using the indicator's direction.
+   It also writes plain "key findings" sentences. Small models read "+3.7" on stunting as an improvement; with the
+   label they only have to copy the word.
+3. **Generate.** The LLM writes the answer from these FACTS only (temperature 0). For schemes and correlations the prompt
+   says the data does not show cause. If the answer still uses causal wording ("worked", "led to"), a caveat is appended.
+4. **Check.** Every number in the answer is compared with the numbers the tools returned. Any number that is not
+   among them is shown as *unverified*.
+
+`--mode agent` lets the model pick the tools itself (OpenAI-style tool calling). It handles unusual questions, but a
+3B model often picks the wrong tool. Bad arguments get a hint that lists the valid parameters, and repeated failures are
+stopped. Use it with the larger model.
+
+The chat page (`server/chat_server.py`, loopback only) has three modes: grounded AI (default), AI picks tools, and
+no AI (the planner, instant). Each answer shows which tools ran and the facts the model was given.
+
+The answers can't run on the Vercel site, because it has no local model. The website's Ask page stays rule-based.
 
 ## Evaluation
 
@@ -129,5 +162,8 @@ The expected values are computed independently from the raw JSON.
 - **AQI coverage.** AQI is the CPCB index, not concentration. The number of cities rises over time, so rankings use cities with
   200 or more reported days. 2026 is a partial year.
 - **Small question sets.** The evaluation questions are few and written by the author. Real users will phrase things differently.
-- **Planner vs LLM.** The deterministic planner covers the question types above. Open-ended questions need the LLM mode or
-  Yankee AI itself. The Ollama mode has not been tested here: no model was available in the build environment.
+- **Planner vs LLM.** The deterministic planner covers the question types above, and grounded LLM mode uses the planner
+  to retrieve facts, so it covers the same questions. Open-ended questions need `--mode agent` or Yankee AI itself.
+- **Small local models.** On a 4-core CPU an answer takes about 20-60 s. Numbers are copied reliably; the free-text
+  "insight" can still overreach, more often with the 3B model. Unverified numbers are flagged, but wrong reasoning
+  about correct numbers is not detected.
