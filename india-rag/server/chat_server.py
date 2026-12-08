@@ -4,10 +4,12 @@
     ollama serve & ollama pull qwen2.5:7b
     python server/chat_server.py                  # open http://127.0.0.1:8767
 
-    POST /api/ask  {"question": "...", "model": "qwen2.5:7b", "mode": "grounded" | "agent" | "planner"}
+    POST /api/ask  {"question": "...", "mode": "grounded" | "agent" | "planner", "backend": "ollama" | "claude"}
       -> {"answer", "unverified_numbers", "tools", "mode", "draft", "seconds"}
 
-Binds to 127.0.0.1 only: the data, the questions and the model all stay on this machine.
+Binds to 127.0.0.1 only. With the Ollama backend the data, the questions and the model all stay on this machine;
+the Claude backend (needs ANTHROPIC_API_KEY) sends the question and the tool facts to the Anthropic API.
+INDIARAG_BACKEND sets the default backend (ollama).
 """
 from __future__ import annotations
 
@@ -21,17 +23,20 @@ os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
 os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import anthropic  # noqa: E402
 import uvicorn  # noqa: E402
 from fastapi import FastAPI, HTTPException  # noqa: E402
 from fastapi.responses import HTMLResponse  # noqa: E402
 from pydantic import BaseModel  # noqa: E402
 
 from agent import genai  # noqa: E402
+from agent import claude_backend  # noqa: E402
 from agent.local_agent import Planner  # noqa: E402
 from indiarag.tools import IndiaTools  # noqa: E402
 
 DEFAULT_MODEL = os.environ.get("INDIARAG_MODEL", "qwen2.5:7b")
 OLLAMA_HOST = os.environ.get("OLLAMA_HOST_URL", "http://127.0.0.1:11434")
+DEFAULT_BACKEND = os.environ.get("INDIARAG_BACKEND", "ollama")
 
 app = FastAPI(title="india-rag chat", version="0.1.0")
 _tools: IndiaTools | None = None
@@ -48,6 +53,7 @@ class Ask(BaseModel):
     question: str
     model: str | None = None
     mode: str = "grounded"
+    backend: str | None = None
 
 
 @app.post("/api/ask")
@@ -63,6 +69,20 @@ def ask(body: Ask):
         ans = p.answer(q)
         res = {"answer": ans, "unverified_numbers": [], "mode": "planner", "draft": None,
                "tools": [{"tool": t["tool"], "args": t["args"]} for t in p.trace if not t.get("error")]}
+    elif body.mode in ("grounded", "agent") and (body.backend or DEFAULT_BACKEND) == "claude":
+        run = claude_backend.grounded_answer_claude if body.mode == "grounded" else claude_backend.agent_answer_claude
+        try:
+            res = run(tools(), q, body.model, quiet=True)
+        except anthropic.AuthenticationError:
+            raise HTTPException(503, "Claude: the API key is missing or invalid. Set ANTHROPIC_API_KEY and restart.")
+        except TypeError as e:          # the SDK raises this when no credential is configured at all
+            raise HTTPException(503, f"Claude: no API credentials ({e}). Set ANTHROPIC_API_KEY and restart.")
+        except anthropic.RateLimitError:
+            raise HTTPException(429, "Claude: rate limited after retries. Try again shortly.")
+        except anthropic.APIStatusError as e:
+            raise HTTPException(502, f"Claude API error {e.status_code}: {e.message}")
+        except anthropic.APIConnectionError:
+            raise HTTPException(503, "Claude: cannot reach the Anthropic API.")
     elif body.mode in ("grounded", "agent"):
         run = genai.grounded_answer if body.mode == "grounded" else genai.agent_answer
         try:
@@ -77,12 +97,14 @@ def ask(body: Ask):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "model": DEFAULT_MODEL, "ollama": OLLAMA_HOST, **tools().index_stats()}
+    return {"ok": True, "model": DEFAULT_MODEL, "ollama": OLLAMA_HOST, "default_backend": DEFAULT_BACKEND,
+            "claude_model": claude_backend.DEFAULT_MODEL, **tools().index_stats()}
 
 
 @app.get("/", response_class=HTMLResponse)
 def page():
-    return PAGE.replace("__MODEL__", DEFAULT_MODEL)
+    return (PAGE.replace("__MODEL__", DEFAULT_MODEL).replace("__CLAUDE__", claude_backend.DEFAULT_MODEL)
+            .replace("__BACKEND__", DEFAULT_BACKEND))
 
 
 PAGE = """<!DOCTYPE html>
@@ -103,12 +125,14 @@ details{margin-top:10px;font-size:.88rem;color:var(--muted)}code{font-size:.85re
 </style></head><body><main>
 <h1>Ask India's development data</h1>
 <div class="muted">Answers come from the same data as the India Development Pulse dashboards (NFHS-5/NFHS-4, CPCB AQI, SDG and scheme
-analyses). Tools compute every number; a local AI model (<code>__MODEL__</code>, via Ollama) writes the answer. Numbers the tools did not return are flagged.</div>
+analyses). Tools compute every number; an AI model writes the answer: <code>__MODEL__</code> on this machine (Ollama), or Claude
+(<code>__CLAUDE__</code>, Anthropic API; the question and facts are sent to Anthropic). Numbers the tools did not return are flagged.</div>
 <form id="f"><input id="q" type="text" placeholder="e.g. How has stunting changed in Bihar?" autocomplete="off" required maxlength="500">
 <button id="b">Ask</button></form>
 <div class="opts"><label>Answer with
 <select id="mode"><option value="grounded">AI, grounded in the tools (recommended)</option><option value="agent">AI picks the tools (experimental)</option>
-<option value="planner">No AI (rule-based planner, instant)</option></select></label></div>
+<option value="planner">No AI (rule-based planner, instant)</option></select></label>
+<label>Model <select id="backend"><option value="ollama">Local (Ollama)</option><option value="claude">Claude (Anthropic API)</option></select></label></div>
 <div class="chips" id="chips"></div>
 <div id="log"></div>
 </main><script>
@@ -125,20 +149,21 @@ async function ask(){
   box.innerHTML='<div class="q"></div><div class="a muted">Thinking… (a local model on a CPU can take up to a minute)</div>';
   box.querySelector('.q').textContent=q; $('log').prepend(box); $('b').disabled=true;
   try{
-    const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,mode:$('mode').value})});
+    const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,mode:$('mode').value,backend:$('backend').value})});
     const d=await r.json(); const a=box.querySelector('.a'); a.classList.remove('muted');
     if(!r.ok){a.className='a err';a.textContent=d.detail||'Error';return}
     a.innerHTML=md(d.answer);
     if(d.unverified_numbers&&d.unverified_numbers.length){const w=document.createElement('div');w.className='warn';
       w.textContent='Not found in the data the tools returned: '+d.unverified_numbers.join(', ')+'. Treat these numbers as unreliable.';box.append(w)}
     const det=document.createElement('details');
-    det.innerHTML='<summary>How this was answered ('+esc(d.mode)+', '+d.seconds+' s)</summary>'+
+    det.innerHTML='<summary>How this was answered ('+esc(d.mode)+(d.backend?', '+esc(d.backend):'')+', '+d.seconds+' s)</summary>'+
       (d.tools||[]).map(t=>'<div><code>'+esc(t.tool)+'('+esc(JSON.stringify(t.args))+')</code></div>').join('')+
       (d.draft?'<p><b>Facts from the tools</b></p><div class="a">'+md(d.draft)+'</div>':'');
     box.append(det);
   }catch(e){box.querySelector('.a').className='a err';box.querySelector('.a').textContent=String(e)}
   finally{$('b').disabled=false}
 }
+$('backend').value='__BACKEND__';
 $('f').onsubmit=e=>{e.preventDefault();ask()};
 </script></body></html>
 """

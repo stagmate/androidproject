@@ -9,10 +9,13 @@ Two modes:
                    (``ollama pull qwen2.5:7b``; qwen2.5:3b is faster). Default ``--mode grounded``: the planner retrieves the
                    facts, the LLM writes the answer from them, and any number not in the facts is flagged.
                    ``--mode agent``: the LLM chooses the tools itself (see agent/genai.py).
+* ``--llm claude`` : the same two modes with Claude through the Anthropic API (default claude-opus-5-5,
+                   needs ANTHROPIC_API_KEY; see agent/claude_backend.py). Questions leave the machine.
 
     python agent/local_agent.py "How has stunting changed in Bihar?"
     python agent/local_agent.py "Which districts are most like Araria?"
     python agent/local_agent.py --llm ollama "Did Ujjwala work in the north-east?"
+    python agent/local_agent.py --llm claude --mode agent "Which north-eastern states gained most from Ujjwala?"
 """
 from __future__ import annotations
 
@@ -369,10 +372,10 @@ class Planner:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("question")
-    ap.add_argument("--llm", choices=["none", "ollama"], default="none")
+    ap.add_argument("--llm", choices=["none", "ollama", "claude"], default="none")
     ap.add_argument("--mode", choices=["grounded", "agent"], default="grounded",
-                    help="with --llm ollama: grounded = planner retrieves, LLM writes (default); agent = LLM picks tools")
-    ap.add_argument("--model", default="qwen2.5:7b")
+                    help="with --llm ollama/claude: grounded = planner retrieves, LLM writes (default); agent = LLM picks tools")
+    ap.add_argument("--model", default=None, help="default: qwen2.5:7b (ollama), claude-opus-5-5 (claude)")
     ap.add_argument("--ollama-host", default="http://127.0.0.1:11434")
     ap.add_argument("--quiet", action="store_true", help="hide the tool trace")
     a = ap.parse_args()
@@ -380,7 +383,12 @@ def main():
     if a.llm == "ollama":
         from agent.genai import agent_answer, format_result, grounded_answer
         run = grounded_answer if a.mode == "grounded" else agent_answer
-        out = format_result(run(tools, a.question, a.model, a.ollama_host, quiet=a.quiet))
+        out = format_result(run(tools, a.question, a.model or "qwen2.5:7b", a.ollama_host, quiet=a.quiet))
+    elif a.llm == "claude":
+        from agent.claude_backend import agent_answer_claude, grounded_answer_claude
+        from agent.genai import format_result
+        run = grounded_answer_claude if a.mode == "grounded" else agent_answer_claude
+        out = format_result(run(tools, a.question, a.model, quiet=a.quiet))
     else:
         out = Planner(tools, a.quiet).answer(a.question)
     print("\n" + out)

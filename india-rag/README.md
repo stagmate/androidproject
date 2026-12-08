@@ -136,6 +136,30 @@ no AI (the planner, instant). Each answer shows which tools ran and the facts th
 
 The answers can't run on the Vercel site, because it has no local model. The website's Ask page stays rule-based.
 
+## Claude backend (Anthropic API)
+
+The same two modes can run on Claude instead of a local model (`agent/claude_backend.py`, default `claude-opus-5-5`):
+
+```bash
+export ANTHROPIC_API_KEY=...            # from console.anthropic.com → API keys
+python agent/local_agent.py --llm claude "Compare Kerala and Uttar Pradesh on stunting and institutional births"
+python agent/local_agent.py --llm claude --mode agent "Which north-eastern states gained most from Ujjwala?"
+INDIARAG_BACKEND=claude python server/chat_server.py     # or pick "Claude" in the page's Model menu
+```
+
+- **Grounded mode** reuses the pipeline above unchanged: the planner retrieves the facts, the facts get better/worse labels
+  and key findings, Claude writes the answer, and any number not in the facts is flagged.
+- **Agent mode** lets Claude choose among the 17 tools (Messages API tool use). The loop is written by hand, so every call
+  is logged, failed calls go back with the valid parameters, and the tool output feeds the same number check. Claude
+  is much better than a 3B/7B local model at choosing tools, so agent mode is the one to use for open-ended questions
+  the planner can't route.
+- Requests use effort `medium` (`INDIARAG_CLAUDE_EFFORT`, `low` to `max`) and prompt caching (the tool list and system prompt
+  are the same on every call). They also turn on server-side refusal fallbacks (`fallbacks: "default"`): if Claude declines,
+  the API retries on a fallback model in the same call. If the whole chain declines, the grounded answer shows the
+  tool facts instead. `INDIARAG_CLAUDE_MODEL` picks another model.
+- **Privacy and cost:** unlike Ollama, the question and the facts are sent to Anthropic, and each answer is billed per
+  token. The data is public OGD data, but users' questions leave the machine.
+
 ## Evaluation
 
 See `results/eval.md`. On 42 hand-written retrieval questions:
