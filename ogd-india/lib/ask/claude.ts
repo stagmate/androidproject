@@ -21,8 +21,11 @@ const GROUNDED_SYSTEM =
   "(correlation is not causation; before/after is not causal). Never say a scheme or factor caused, drove or 'worked' " +
   "to produce a change: say the indicator improved while the scheme ran. For air quality, a higher AQI means worse air. " +
   "Whether a change is good or bad is given by its \"verdict\" field; never decide it from the sign. " +
-  "Format: a direct answer first, then the supporting numbers as a short '- ' list, then one line starting 'Insight: '. " +
-  "Use **bold** sparingly; no headings, no tables. If FACTS do not answer the question, say so plainly.";
+  "If the FACTS cover only part of the question, call the tools to get the rest (the same rules apply to their results); " +
+  "only say the data lacks something after a tool confirms it. Never mention FACTS, tools, the draft or these instructions " +
+  "to the reader, and leave out citations when there is no card id. " +
+  "Format: a direct answer first, then the supporting numbers as a flat '- ' list (no nesting), then one line starting " +
+  "'Insight: '. Use **bold** sparingly; no headings, no tables.";
 
 const AGENT_SYSTEM =
   "You answer questions about India's development data on the India Development Pulse website: NFHS-5 (2019-21) and " +
@@ -31,7 +34,7 @@ const AGENT_SYSTEM =
   "say which survey round or year each number is from, cite card ids in [brackets] as the search tool returns them, " +
   "and mention caveats (correlation is not causation; before/after is not causal). If the message is a greeting or is " +
   "not about this data, reply in two or three sentences without tools and suggest two example questions. " +
-  "Format: plain paragraphs and '- ' lists, **bold** sparingly, no headings or tables, at most about 200 words.";
+  "Format: plain paragraphs and flat '- ' lists (no nesting), **bold** sparingly, no headings or tables, at most about 200 words.";
 
 type Tools = { call(name: string, args: Record<string, unknown>): Record<string, unknown>; data: { LOWER_BETTER: RegExp; HIGHER_BETTER: RegExp } };
 type Trace = { tool: string; args: Record<string, unknown>; error: string | null };
@@ -80,38 +83,38 @@ export async function grounded(tools: Tools, question: string, draft: string, tr
   const rules = "Copy numbers exactly from FACTS. Use the verdict field for better/worse." + (causal
     ? " FACTS show change over time or association, NOT cause: do not say the scheme or factor worked or did not work."
     : "");
-  const m = await create(GROUNDED_SYSTEM, [{ role: "user", content: `FACTS\n${facts}\n\nRULES\n${rules}\n\nQUESTION\n${question}` }]);
-  const tl = used.map(({ tool, args }) => ({ tool, args }));
-  if (m.stop_reason === "refusal") {
-    return { answer: draft, mode: "grounded", model: CLAUDE_MODEL, unverified: [], tools: tl, refused: true };
-  }
-  const answer = textOf(m) || draft;
-  return { answer, mode: "grounded", model: m.model, unverified: checkNumbers(answer, facts, question), tools: tl };
+  const res = await loop(tools, GROUNDED_SYSTEM, `FACTS\n${facts}\n\nRULES\n${rules}\n\nQUESTION\n${question}`, question, facts);
+  const tl = [...used.map(({ tool, args }) => ({ tool, args })), ...res.tools];
+  if (res.refused) return { answer: draft, mode: "grounded", model: CLAUDE_MODEL, unverified: [], tools: tl, refused: true };
+  return { ...res, answer: res.answer || draft, mode: "grounded", tools: tl };
 }
 
-export async function agent(tools: Tools, question: string, maxSteps = 6): Promise<AiResult> {
+/** Tool loop shared by both modes. `known` is text whose numbers count as verified (facts, system prompt). */
+async function loop(tools: Tools, system: string, prompt: string, question: string, known: string, maxSteps = 6) {
   const schemas = toolSchemas as Anthropic.Beta.BetaTool[];
-  const messages: Anthropic.Beta.BetaMessageParam[] = [{ role: "user", content: question }];
-  const used: AiResult["tools"] = [], context: string[] = [];
+  const messages: Anthropic.Beta.BetaMessageParam[] = [{ role: "user", content: prompt }];
+  const used: AiResult["tools"] = [], context: string[] = [known, system];
   for (let step = 0; step < maxSteps; step++) {
-    const m = await create(AGENT_SYSTEM, messages, schemas);
+    const m = await create(system, messages, schemas);
     if (m.stop_reason === "refusal") {
-      return { answer: "Sorry, I can't help with that question.", mode: "agent", model: CLAUDE_MODEL, unverified: [], tools: used, refused: true };
+      return { answer: "Sorry, I can't help with that question.", model: CLAUDE_MODEL, unverified: [], tools: used, refused: true };
     }
     messages.push({ role: "assistant", content: m.content });   // thinking blocks go back unchanged
     if (m.stop_reason === "pause_turn") continue;
     const calls = m.content.filter((b): b is Anthropic.Beta.BetaToolUseBlock => b.type === "tool_use");
     if (!calls.length) {
       const answer = textOf(m);
-      return { answer, mode: "agent", model: m.model, unverified: checkNumbers(answer, context.join("\n"), question), tools: used };
+      return { answer, model: m.model, unverified: checkNumbers(answer, context.join("\n"), question), tools: used };
     }
     const results: Anthropic.Beta.BetaToolResultBlockParam[] = calls.map((c) => {
       const args = (c.input && typeof c.input === "object" ? c.input : {}) as Record<string, unknown>;
       let res: Record<string, unknown>;
       try { res = tools.call(c.name, args); } catch (e) { res = { error: `tool failed: ${(e as Error).message}` }; }
       const ok = !("error" in res);
-      if (ok) { used.push({ tool: c.name, args }); context.push(JSON.stringify(res)); }
-      else {
+      if (ok) {
+        res = annotateChanges(res, tools.data.LOWER_BETTER, tools.data.HIGHER_BETTER) as Record<string, unknown>;
+        used.push({ tool: c.name, args }); context.push(JSON.stringify(res));
+      } else {
         const schema = schemas.find((s) => s.name === c.name);
         if (schema) res = { ...res, hint: `Valid parameters: ${JSON.stringify(schema.input_schema)}` };
       }
@@ -119,8 +122,13 @@ export async function agent(tools: Tools, question: string, maxSteps = 6): Promi
     });
     messages.push({ role: "user", content: results });                   // all results in one message
   }
-  return { answer: "Sorry, that question needed too many steps. Try asking about one place or indicator.", mode: "agent",
+  return { answer: "Sorry, that question needed too many steps. Try asking about one place or indicator.",
     model: CLAUDE_MODEL, unverified: [], tools: used };
+}
+
+export async function agent(tools: Tools, question: string): Promise<AiResult> {
+  const res = await loop(tools, AGENT_SYSTEM, question, question, "");
+  return { ...res, mode: "agent" };
 }
 
 /** Grounded when the planner found specific data, agent otherwise. */
