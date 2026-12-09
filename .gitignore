@@ -8,3 +8,7 @@ data/phi_vault.sqlite
 data/*.zip
 .pytest_cache/
 dist/
+
+# India Development Pulse
+india_development_pulse/data/
+india_development_pulse/.venv/

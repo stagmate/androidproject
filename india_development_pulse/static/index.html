@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Development Pulse</title>
+<style>
+  :root { --bg:#f7f7f5; --fg:#1d1d1b; --muted:#6b6b66; --card:#fff; --line:#e4e4df; --accent:#2f6f4f; --claude:#b4572e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1a1a19; --fg:#ececea; --muted:#a3a39d; --card:#242422; --line:#363633; --accent:#6fbf94; --claude:#e08a5f; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui,sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 120px; }
+  h1 { font-size:1.4rem; margin:0 0 4px; } .sub { color:var(--muted); margin:0 0 24px; font-size:.9rem; }
+  .msg { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:10px 0; white-space:pre-wrap; }
+  .q { border-left:3px solid var(--fg); }
+  .tag { display:inline-block; font-size:.75rem; padding:1px 8px; border-radius:99px; color:#fff; background:var(--accent); margin-bottom:6px; }
+  .tag.claude { background:var(--claude); }
+  #examples { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .ex { font-size:.85rem; padding:4px 10px; border:1px solid var(--line); border-radius:99px; background:var(--card); color:var(--fg); }
+  .src { font-size:.8rem; color:var(--muted); margin-top:8px; } .src a { color:inherit; }
+  form { position:fixed; bottom:0; left:0; right:0; background:var(--bg); border-top:1px solid var(--line); padding:12px 16px; }
+  .row { max-width:760px; margin:0 auto; display:flex; gap:8px; }
+  input { flex:1; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--fg); font:inherit; }
+  button { padding:10px 16px; border:0; border-radius:8px; background:var(--fg); color:var(--bg); font:inherit; cursor:pointer; }
+  button:disabled { opacity:.5; }
+</style>
+</head>
+<body>
+<main>
+  <h1>India Development Pulse</h1>
+  <p class="sub">India's development indicators, from data.gov.in. A local model answers first; Claude takes over when it doesn't know. <span id="health"></span></p>
+  <div id="examples"></div>
+  <div id="log"></div>
+</main>
+<form id="f"><div class="row">
+  <input id="q" placeholder="e.g. How has Bihar's literacy rate changed since 2011?" autocomplete="off" required>
+  <button id="b">Ask</button>
+</div></form>
+<script>
+const log = document.getElementById('log'), q = document.getElementById('q'), b = document.getElementById('b');
+const EXAMPLES = ["Which states have the highest per-capita income?",
+  "Infant mortality rate trend in Uttar Pradesh", "Households with tap water connections in Rajasthan",
+  "MGNREGA person-days generated last year"];
+const ex = document.getElementById('examples');
+for (const t of EXAMPLES) { const c = document.createElement('button'); c.type = 'button'; c.className = 'ex'; c.textContent = t;
+  c.onclick = () => { q.value = t; document.getElementById('f').requestSubmit(); }; ex.appendChild(c); }
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+fetch('/api/health').then(r => r.json()).then(h => {
+  document.getElementById('health').textContent = `· ${h.indexed_rows} rows indexed · Ollama ${h.ollama ? 'up' : 'down'} · Claude ${h.claude_enabled ? 'on' : 'off'}`;
+}).catch(() => {});
+document.getElementById('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const question = q.value.trim(); if (!question) return;
+  log.appendChild(el('div', 'msg q', question)); q.value = ''; b.disabled = true;
+  const a = el('div', 'msg', 'Thinking…'); log.appendChild(a); a.scrollIntoView();
+  try {
+    const r = await fetch('/api/ask', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({question}) });
+    const d = await r.json(); if (!r.ok) throw new Error(d.detail || r.statusText);
+    a.textContent = '';
+    a.appendChild(el('span', 'tag' + (d.escalated ? ' claude' : ''), d.answered_by));
+    a.appendChild(el('div', '', d.answer));
+    const seen = new Set(), src = el('div', 'src');
+    for (const s of d.sources || []) {
+      if (!s.url || seen.has(s.url)) continue; seen.add(s.url);
+      const link = el('a', '', s.title || s.url); link.href = s.url; link.target = '_blank'; link.rel = 'noopener';
+      src.appendChild(document.createTextNode(seen.size > 1 ? ' · ' : 'Sources: ')); src.appendChild(link);
+    }
+    if (seen.size) a.appendChild(src);
+  } catch (err) { a.textContent = 'Error: ' + err.message; }
+  b.disabled = false; q.focus();
+});
+</script>
+</body>
+</html>

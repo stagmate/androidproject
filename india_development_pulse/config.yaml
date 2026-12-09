@@ -1,0 +1,42 @@
+# India Development Pulse configuration.
+# Secrets are NOT stored here: set DATA_GOV_IN_API_KEY and ANTHROPIC_API_KEY in the environment.
+
+datasets: []
+  # data.gov.in resource IDs to index locally (the UUID in a dataset's API link on data.gov.in).
+  # Pick datasets for the development themes you want the local model to answer itself, e.g.:
+  #   economy        - state-wise GSDP / per-capita income
+  #   education      - literacy rate, gross enrolment ratio (UDISE+)
+  #   health         - infant/maternal mortality, NFHS indicators, immunisation
+  #   infrastructure - rural electrification, PMGSY roads, Jal Jeevan Mission tap connections
+  #   welfare        - MGNREGA employment, PMAY houses, Swachh Bharat toilets
+  # Example entry:
+  #   - id: <resource-uuid>
+  #     max_records: 2000
+  #     filters: {state_name: Bihar}     # optional
+  # With no datasets, every question goes to Claude, which searches data.gov.in itself.
+  # After editing, run `python -m pulse.ingest`.
+
+store_dir: data/index           # local vector index (numpy + jsonl)
+
+ollama:
+  host: http://127.0.0.1:11434
+  chat_model: llama3.1:8b       # `ollama pull llama3.1:8b`
+  embed_model: nomic-embed-text # `ollama pull nomic-embed-text`
+  timeout_s: 120
+
+retrieval:
+  top_k: 8
+  min_score: 0.45               # below this, local data is judged irrelevant -> go straight to Claude
+
+claude:
+  enabled: true
+  model: claude-opus-5-5
+  effort: medium                # low | medium | high | xhigh | max
+  max_tokens: 16000
+  web_search: true              # let Claude search data.gov.in itself when local data is missing
+  allowed_domains: [data.gov.in]
+  max_searches: 5
+
+server:
+  host: 0.0.0.0
+  port: 8000
