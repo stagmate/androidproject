@@ -9,6 +9,6 @@ data/*.zip
 .pytest_cache/
 dist/
 
-# govdata_qa
-govdata_qa/data/
-govdata_qa/.venv/
+# India Development Pulse
+india_development_pulse/data/
+india_development_pulse/.venv/

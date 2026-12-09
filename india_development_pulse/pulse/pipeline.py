@@ -6,10 +6,10 @@ import logging
 from .ollama_client import Ollama
 from .store import VectorStore
 
-log = logging.getLogger("govqa")
+log = logging.getLogger("pulse")
 
 LOCAL_SYSTEM = (
-    "You answer questions using ONLY the numbered data.gov.in rows provided. "
+    "You are India Development Pulse. You answer questions about India's development indicators using ONLY the numbered data.gov.in rows provided. "
     "Set answerable=true only if the rows contain the facts needed to answer fully and exactly. "
     "If the rows are unrelated, incomplete, or you would have to guess, set answerable=false and "
     "leave answer empty. Cite the row numbers you used in used_rows."

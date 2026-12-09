@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GovData Q&amp;A</title>
+<title>India Development Pulse</title>
 <style>
   :root { --bg:#f7f7f5; --fg:#1d1d1b; --muted:#6b6b66; --card:#fff; --line:#e4e4df; --accent:#2f6f4f; --claude:#b4572e; }
   @media (prefers-color-scheme: dark) { :root { --bg:#1a1a19; --fg:#ececea; --muted:#a3a39d; --card:#242422; --line:#363633; --accent:#6fbf94; --claude:#e08a5f; } }
@@ -15,6 +15,8 @@
   .q { border-left:3px solid var(--fg); }
   .tag { display:inline-block; font-size:.75rem; padding:1px 8px; border-radius:99px; color:#fff; background:var(--accent); margin-bottom:6px; }
   .tag.claude { background:var(--claude); }
+  #examples { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .ex { font-size:.85rem; padding:4px 10px; border:1px solid var(--line); border-radius:99px; background:var(--card); color:var(--fg); }
   .src { font-size:.8rem; color:var(--muted); margin-top:8px; } .src a { color:inherit; }
   form { position:fixed; bottom:0; left:0; right:0; background:var(--bg); border-top:1px solid var(--line); padding:12px 16px; }
   .row { max-width:760px; margin:0 auto; display:flex; gap:8px; }
@@ -25,16 +27,23 @@
 </head>
 <body>
 <main>
-  <h1>GovData Q&amp;A</h1>
-  <p class="sub">Answers from data.gov.in. A local model answers first; Claude takes over when it doesn't know. <span id="health"></span></p>
+  <h1>India Development Pulse</h1>
+  <p class="sub">India's development indicators, from data.gov.in. A local model answers first; Claude takes over when it doesn't know. <span id="health"></span></p>
+  <div id="examples"></div>
   <div id="log"></div>
 </main>
 <form id="f"><div class="row">
-  <input id="q" placeholder="e.g. What is the modal price of onion in Nashik today?" autocomplete="off" required>
+  <input id="q" placeholder="e.g. How has Bihar's literacy rate changed since 2011?" autocomplete="off" required>
   <button id="b">Ask</button>
 </div></form>
 <script>
 const log = document.getElementById('log'), q = document.getElementById('q'), b = document.getElementById('b');
+const EXAMPLES = ["Which states have the highest per-capita income?",
+  "Infant mortality rate trend in Uttar Pradesh", "Households with tap water connections in Rajasthan",
+  "MGNREGA person-days generated last year"];
+const ex = document.getElementById('examples');
+for (const t of EXAMPLES) { const c = document.createElement('button'); c.type = 'button'; c.className = 'ex'; c.textContent = t;
+  c.onclick = () => { q.value = t; document.getElementById('f').requestSubmit(); }; ex.appendChild(c); }
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 fetch('/api/health').then(r => r.json()).then(h => {
   document.getElementById('health').textContent = `· ${h.indexed_rows} rows indexed · Ollama ${h.ollama ? 'up' : 'down'} · Claude ${h.claude_enabled ? 'on' : 'off'}`;

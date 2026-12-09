@@ -1,6 +1,6 @@
 """Download the configured data.gov.in datasets and index them with Ollama embeddings.
 
-    python -m govqa.ingest
+    python -m pulse.ingest
 """
 from __future__ import annotations
 
@@ -20,6 +20,9 @@ def main() -> None:
     o = cfg["ollama"]
     ollama = Ollama(o["host"], o["chat_model"], o["embed_model"], o.get("timeout_s", 120))
     store = VectorStore()
+    if not cfg.get("datasets"):
+        print("No datasets in config.yaml: add data.gov.in resource IDs under `datasets` to index them. "
+              "Until then every question is answered by Claude.")
     for d in cfg["datasets"]:
         ds = fetch_dataset(d["id"], max_records=int(d.get("max_records", 1000)), filters=d.get("filters"))
         print(f"{ds.title}: {len(ds.records)} of {ds.total} records")

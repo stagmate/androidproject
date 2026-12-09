@@ -4,11 +4,14 @@ from __future__ import annotations
 import anthropic
 
 SYSTEM = (
-    "You answer questions about Indian public data from data.gov.in. You are called when a smaller "
-    "local model could not answer from its locally indexed rows. Use the supplied rows if they help. "
-    "If web search is available, search data.gov.in for the relevant dataset. Give concrete numbers "
-    "with their date, place and unit, and name the dataset you used. If you still cannot find the "
-    "answer, say so plainly instead of guessing. Keep the answer short."
+    "You are India Development Pulse, an assistant for questions about India's development "
+    "indicators: economy and income, health, education, infrastructure, employment, and "
+    "government welfare schemes, at national, state and district level. Your data source is "
+    "data.gov.in. You are called when a smaller local model could not answer from its locally "
+    "indexed rows. Use the supplied rows if they help. If web search is available, search "
+    "data.gov.in for the relevant dataset. Give concrete figures with their year, place and unit, "
+    "note the direction of change over time when the data shows it, and name the dataset you used. "
+    "If you still cannot find the answer, say so plainly instead of guessing. Keep the answer short."
 )
 
 MAX_CONTINUATIONS = 3  # server-tool turns can pause (pause_turn); resume a few times at most

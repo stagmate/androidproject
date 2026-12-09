@@ -1,6 +1,6 @@
 """Web server: chat page at / and a JSON API at POST /api/ask.
 
-    uvicorn govqa.server:app --host 0.0.0.0 --port 8000
+    uvicorn pulse.server:app --host 0.0.0.0 --port 8000
 """
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ def build_pipeline(cfg: dict) -> QAPipeline:
 
 cfg = load_config()
 pipeline = build_pipeline(cfg)
-app = FastAPI(title="GovData Q&A")
+app = FastAPI(title="India Development Pulse")
 
 
 class Question(BaseModel):

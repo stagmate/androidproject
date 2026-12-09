@@ -1,9 +1,9 @@
 """Offline tests: Ollama, data.gov.in and Claude are all faked."""
 from types import SimpleNamespace
 
-from govqa.datagov import Dataset, record_to_text
-from govqa.pipeline import QAPipeline
-from govqa.store import VectorStore
+from pulse.datagov import Dataset, record_to_text
+from pulse.pipeline import QAPipeline
+from pulse.store import VectorStore
 
 CFG = {"retrieval": {"top_k": 3, "min_score": 0.5}}
 
@@ -15,8 +15,8 @@ class FakeOllama:
         self.reply, self.fail, self.calls = reply, fail, 0
 
     def embed(self, texts):
-        # "onion" questions/rows -> [1,0]; anything else -> [0,1]
-        return [[1.0, 0.0] if "onion" in t.lower() else [0.0, 1.0] for t in texts]
+        # "literacy" questions/rows -> [1,0]; anything else -> [0,1]
+        return [[1.0, 0.0] if "literacy" in t.lower() else [0.0, 1.0] for t in texts]
 
     def chat_json(self, system, user, schema):
         self.calls += 1
@@ -37,23 +37,23 @@ class FakeClaude:
 
 def make_store():
     s = VectorStore()
-    s.add([[1.0, 0.0]], [{"text": "[Mandi prices] commodity: Onion; market: Nashik; modal_price: 1800",
-                          "resource_id": "r1", "dataset_title": "Mandi prices"}])
+    s.add([[1.0, 0.0]], [{"text": "[Literacy rate by state] State: Kerala; Year: 2011; Literacy rate (%): 94.0",
+                          "resource_id": "r1", "dataset_title": "Literacy rate by state"}])
     return s
 
 
 def test_local_answer_when_model_knows():
-    o = FakeOllama({"answerable": True, "answer": "Rs 1800/quintal", "used_rows": [1]})
+    o = FakeOllama({"answerable": True, "answer": "94.0%", "used_rows": [1]})
     c = FakeClaude()
-    out = QAPipeline(CFG, o, make_store(), c).ask("Onion price in Nashik?")
-    assert out["escalated"] is False and out["answer"] == "Rs 1800/quintal"
+    out = QAPipeline(CFG, o, make_store(), c).ask("Literacy rate of Kerala in 2011?")
+    assert out["escalated"] is False and out["answer"] == "94.0%"
     assert out["sources"][0]["url"].endswith("/r1") and not c.calls
 
 
 def test_escalates_when_model_says_unanswerable():
     o = FakeOllama({"answerable": False, "answer": "", "used_rows": []})
     c = FakeClaude()
-    out = QAPipeline(CFG, o, make_store(), c).ask("Onion price trend over 10 years?")
+    out = QAPipeline(CFG, o, make_store(), c).ask("Literacy rate trend in Kerala since 1951?")
     assert out["escalated"] and out["answer"] == "from claude"
     assert c.calls[0][1] == [make_store().passages[0]["text"]]  # Claude gets the local rows
 
@@ -61,19 +61,19 @@ def test_escalates_when_model_says_unanswerable():
 def test_escalates_without_calling_llm_when_nothing_relevant():
     o = FakeOllama({"answerable": True, "answer": "made up", "used_rows": [1]})
     c = FakeClaude()
-    out = QAPipeline(CFG, o, make_store(), c).ask("Literacy rate of Kerala?")
+    out = QAPipeline(CFG, o, make_store(), c).ask("Infant mortality rate in Assam?")
     assert out["escalated"] and o.calls == 0 and c.calls[0][1] == []
 
 
 def test_escalates_when_ollama_errors():
     c = FakeClaude()
-    out = QAPipeline(CFG, FakeOllama(fail=True), make_store(), c).ask("onion?")
+    out = QAPipeline(CFG, FakeOllama(fail=True), make_store(), c).ask("literacy?")
     assert out["escalated"] and "error" in out["reason"]
 
 
 def test_no_claude_returns_dont_know():
     o = FakeOllama({"answerable": False, "answer": "", "used_rows": []})
-    out = QAPipeline(CFG, o, make_store(), None).ask("onion?")
+    out = QAPipeline(CFG, o, make_store(), None).ask("literacy?")
     assert out["escalated"] is False and "don't know" in out["answer"]
 
 
@@ -90,7 +90,7 @@ def test_store_roundtrip(tmp_path):
 
 
 def test_claude_client_resumes_pause_turn_and_collects_citations():
-    from govqa.claude_client import ClaudeEscalation
+    from pulse.claude_client import ClaudeEscalation
 
     cite = SimpleNamespace(url="https://data.gov.in/d", title="D")
     paused = SimpleNamespace(stop_reason="pause_turn", content=[], model="m")
