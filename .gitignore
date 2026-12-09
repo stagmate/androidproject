@@ -8,3 +8,7 @@ data/phi_vault.sqlite
 data/*.zip
 .pytest_cache/
 dist/
+
+# govdata_qa
+govdata_qa/data/
+govdata_qa/.venv/
